@@ -1,0 +1,6 @@
+tree eee265fa24265bd62cdf35b82b0fbeae1b6a0107
+parent a47ad27c2b1fef12a26725b17c9539b80428d444
+author Connor Barnhill <ConnorBarnhill@users.noreply.github.com> 1795379008 -0600
+committer Connor Barnhill <ConnorBarnhill@users.noreply.github.com> 1795379008 -0600
+
+fix(tests,provenance,exp3): add cross-OS float tolerance to re-merge test, cross-check tier provenance, and mark mock prose sidecars

@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software or formalization, please cite it using the metadata from this file."
+title: "Platonic Safe-Latent Firewalls: Certified Conditional Subspace Transport, Null-Space Elimination, and Empirical Boundaries Across Heterogeneous Models"
+type: software
+version: "2.0.0"
+date-released: "2026-12-26"
+license: Apache-2.0
+repository-code: "https://github.com/Superlevel-Labs/platonic-neuralese"
+authors:
+  - family-names: "Barnhill"
+    given-names: "Connor"
+    affiliation: "Superlevel Labs, Inc."
+keywords:
+  - formal-verification
+  - lean4
+  - conformal-prediction
+  - representation-alignment
+  - ai-safety
+  - proof-carrying-receipts

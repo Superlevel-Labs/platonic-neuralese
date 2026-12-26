@@ -1,0 +1,6 @@
+tree 8bcd438cda70a9e4d2bd5344d89a887c09241dce
+parent 98813f45812f5a641167e87552cf5bf3278734aa
+author Connor Barnhill <ConnorBarnhill@users.noreply.github.com> 1795015816 -0600
+committer Connor Barnhill <ConnorBarnhill@users.noreply.github.com> 1795015816 -0600
+
+fix(exp4): add float64 safe grad clipping, frontier VRAM accum/CUDA device binding, and --components filter

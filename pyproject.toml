@@ -1,0 +1,74 @@
+# Installing from a checkout. `pip install .` and `uv pip install .` build a wheel that holds the
+# pure-Python package `platonic` (source in python/platonic) and nothing else. The distribution
+# is named `platonic-neuralese`; the import name is `platonic`. `platonic.alignment` needs NumPy
+# and SciPy and `platonic.null_calibration` needs NumPy; both are in the `experiments` group.
+# The wheel declares no dependency and no extra, so installing it does not install NumPy or
+# SciPy, and `from platonic import *`, which imports those two modules, raises
+# ModuleNotFoundError until both are installed by hand.
+#
+# The native verifier in runtime/platonic_fastcert_rs is not in the wheel. It is built
+# separately: scripts/build_fastcert.py builds it with cargo, and python/platonic/fast_cert.py
+# finds that script and the built library relative to the checkout. The first call in a process
+# that needs the native library runs that script. The script reuses the library under
+# runtime/build if it was built from the current Rust sources; otherwise it builds it, which
+# needs cargo (without cargo the call raises ERR_FASTCERT_BUILD_FAILED).
+# `PcrV2StreamVerifier(...)` does not run that script. It starts the separate `platonic-verify`
+# program and reuses runtime/build/platonic-verify if that was built from the current Rust
+# sources (the script builds it together with the library); otherwise it builds the program
+# with cargo itself, and without cargo that raises ERR_CARGO_NOT_FOUND.
+#
+# In an installed copy the script is not there. The functions of `platonic.fast_cert` that call
+# the native library, and the constructors and methods of the `platonic.sdk` classes that use
+# them (for example `PcrV2Signer(...)` and `DualShiftFirewallGate.evaluate`), raise
+# ERR_MISSING_BUILD_SCRIPT; `PcrV2StreamVerifier(...)`, which starts the separate
+# `platonic-verify` program, raises ERR_INVALID_MANIFEST. Calls that do not reach the native
+# code, such as `DualShiftFirewallGate(...)` and its `export_weights_pcrw()`, work there.
+# All of them work from a checkout, or after `pip install -e .`, when Python is run with -B.
+# Without -B, importing the package writes a __pycache__ directory under python/, and fast_cert
+# then refuses to load the library (ERR_PYCACHE_DIR) until that directory is deleted.
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "platonic-neuralese"
+version = "2.0.0"
+description = "Research code for conditional, residual-gated transport of linear safety probes between language-model activation spaces, with Lean 4 proofs of the gate arithmetic and a small receipt verifier"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest>=8"]
+experiments = [
+    "numpy>=2.0",
+    "scipy>=1.13",
+    "scikit-learn>=1.5",
+]
+gpu = [
+    "torch>=2.4",
+    "transformers>=4.46",
+    "peft>=0.13",
+    "datasets>=3.0",
+    "accelerate>=1.0",
+    "pillow>=10.0",
+    "safetensors>=0.4",
+    "pyarrow>=17.0",
+    "sentencepiece>=0.2.0",
+    "protobuf>=4.25.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["python/platonic"]
+
+# The uv environment used by the checks does not install the project itself: the tests import
+# `platonic` from python/ through the pytest `pythonpath` setting below.
+[tool.uv]
+package = false
+compile-bytecode = false
+
+[tool.pytest.ini_options]
+pythonpath = ["python", "."]
+testpaths = ["python/tests"]
+addopts = "-p no:cacheprovider"

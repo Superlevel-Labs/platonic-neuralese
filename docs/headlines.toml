@@ -1,0 +1,582 @@
+# Headline theorems, per case: the source of truth for docs/metrics.md.
+#
+# tools/gen_metrics.py validates this file, synchronizes `headlines`, `certificateHeadlines`,
+# and `citations` in tools/AxiomReport.lean (`--sync-lean`), and renders docs/metrics.md from
+# the Lean 4.34.1 AxiomReport output (`--check` verifies byte-for-byte reproducibility).
+#
+# Per headline:
+#   name   fully qualified Lean name in `Platonic.*` (AxiomReport fails if not a theorem);
+#   role   theorem (positive result, general or closed), negative (impossibility theorem,
+#          counterexample, or another closed worked example), or certificate (closed `decide`
+#          statement about recorded vectors, which must depend on zero axioms `[]`);
+#   scope  general (dimension- or parameter-polymorphic) or default (pinned concrete/empirical
+#          dimensions and parameters); omitted where neither applies;
+#   note   optional single-line factual claim citing at least one backticked `Platonic.*`
+#          theorem (`AxiomReport.lean` verifies every cited name is an elaborated theorem).
+
+[[case]]
+id = "softmax-identifiability"
+
+[[case.headline]]
+name = "Platonic.SoftmaxIdentifiability.centered_logit_shift_affine_factorization"
+role = "theorem"
+scope = "general"
+note = "Assuming that at every input `z` the logits of two models differ by a constant only (`W1 f1(z) + b1 = W2 f2(z) + b2 + c(z) 1`) and that `W1` has a scaled left inverse with zero row sums, the shift `c(z)` cancels and the factorization is affine. `Platonic.SoftmaxIdentifiability.uncentered_logit_shift_breaks_naive_identifiability` is one closed example in which the identity fails for a left inverse without zero row sums."
+
+[[case.headline]]
+name = "Platonic.SoftmaxIdentifiability.uncentered_logit_shift_breaks_naive_identifiability"
+role = "negative"
+scope = "default"
+
+[[case]]
+id = "causal-geometry"
+
+[[case.headline]]
+name = "Platonic.CausalGeometry.causal_orthogonal_steering_noninterference"
+role = "theorem"
+scope = "general"
+note = "If `dot gammaZ (matVec Madj gammaW) = 0`, steering along `matVec Madj gammaW` leaves the `gammaZ` readout unchanged, by linearity. Euclidean orthogonality (`dot gammaW gammaZ = 0`) does not give this in the closed 2-dimensional example `Platonic.CausalGeometry.euclidean_orthogonal_steers_correlated_concept`."
+
+[[case.headline]]
+name = "Platonic.CausalGeometry.euclidean_orthogonal_steers_correlated_concept"
+role = "negative"
+scope = "default"
+
+[[case]]
+id = "stiefel-transport"
+
+[[case.headline]]
+name = "Platonic.StiefelCert.cauchy_schwarz_int"
+role = "theorem"
+scope = "general"
+
+[[case.headline]]
+name = "Platonic.StiefelCert.transported_halfspace_safe"
+role = "theorem"
+scope = "general"
+note = "If the margin of `z1` is non-negative and `normSq h` times the pair alignment residual is at most the squared margin, the halfspace inequality holds for `z2`. The proof uses the integer Cauchy-Schwarz inequality `Platonic.StiefelCert.cauchy_schwarz_int` and no square roots."
+
+[[case]]
+id = "neuralese-bisimulation"
+
+[[case.headline]]
+name = "Platonic.Bisimulation.multistep_neuralese_bisimulation_bound"
+role = "theorem"
+scope = "general"
+note = "If at every state one step of the projected map differs from the small map by at most `delta`, and the small map stretches distances by at most the factor `L` (hypotheses), then after `t` steps the two rollouts differ by at most `delta` times the sum of the first `t` powers of `L`. For `L` of 1 or more this bound grows with `t`; `Platonic.SphericalBisim.contractive_quantized_uniform_horizon_bound` gives one that does not, under a contraction hypothesis."
+
+[[case]]
+id = "null-space-steganography"
+
+[[case.headline]]
+name = "Platonic.NullSpaceStego.kernel_perturbation_invariant_under_linear_map"
+role = "negative"
+scope = "general"
+note = "Perturbations in `ker(Qᵀ)` leave `Qᵀ z` invariant (`Qᵀ(z + δ) = Qᵀ z`), instantiated on a concrete `d = 4, k = 2` witness in `Platonic.NullSpaceStego.stego_d4_k2_witness`."
+
+[[case.headline]]
+name = "Platonic.NullSpaceStego.latentRouter_sound"
+role = "theorem"
+scope = "general"
+note = "The halfspace conclusion comes from `Platonic.StiefelCert.transported_halfspace_safe`: the check, which reads both vectors, supplies the residual bound, and the margin conditions on `z1` are hypotheses. `Platonic.NullSpaceStego.latentRouter_permissive` is one closed example in which one target vector passes the check and a perturbed one fails it."
+
+[[case]]
+id = "polyhedral-sae-transport"
+
+[[case.headline]]
+name = "Platonic.PolyhedralCert.single_pass_halfspace_transport"
+role = "theorem"
+scope = "general"
+note = "If the check accepts `z2` and the pair alignment residual is within its bound (a hypothesis the check cannot establish), the halfspace inequality holds for `z1`. The version for `m` facets is `Platonic.PolyhedralCert.polyhedral_cone_transport_sound`."
+
+[[case.headline]]
+name = "Platonic.PolyhedralCert.polyhedral_cone_transport_sound"
+role = "theorem"
+scope = "general"
+note = "Transports `m` halfspace facets, given one pair alignment residual bound as a hypothesis (`Platonic.PolyhedralCert.single_pass_halfspace_transport`). One closed example with `m = 5 > k = 2` is `Platonic.PolyhedralCert.sae_overcomplete_m5_k2_witness`."
+
+[[case.headline]]
+name = "Platonic.PolyhedralCert.sae_relu_active_feature_transport"
+role = "theorem"
+scope = "general"
+note = "If the check accepts and the pair alignment residual bound holds (a hypothesis), the ReLU readout of the feature on the source is at least its floor `lb`. One closed example with more features than dimensions (`m = 5 > k = 2`) is `Platonic.PolyhedralCert.sae_overcomplete_m5_k2_witness`."
+
+[[case.headline]]
+name = "Platonic.PolyhedralCert.sae_relu_dead_feature_suppression"
+role = "theorem"
+scope = "general"
+note = "If the check accepts and the pair alignment residual bound holds (a hypothesis the check cannot establish), the source feature readout is at most its threshold and its ReLU is `0`. One closed example is `Platonic.PolyhedralCert.sae_overcomplete_m5_k2_witness`."
+
+[[case]]
+id = "quantized-firewall"
+
+[[case.headline]]
+name = "Platonic.QuantizedFirewall.projection_invariant_under_kernel_perturbation"
+role = "theorem"
+scope = "general"
+note = "Pairs with `Platonic.NullSpaceStego.kernel_perturbation_invariant_under_linear_map`: if `Qᵀ v = 0`, the projection of `z + α v` equals the projection of `z`, by linearity. The statement concerns the projection only and models no adversary."
+
+[[case.headline]]
+name = "Platonic.QuantizedFirewall.quantized_code_invariant_within_cell_margin"
+role = "theorem"
+scope = "general"
+note = "If each projected coordinate lies inside its quantization cell with a margin and the projected perturbation is within that margin, the quantized projection is unchanged; a perturbation that crosses a cell boundary is not covered. Related statements: `Platonic.QuantizedFirewall.quantized_box_finite_codebook_bound`, `Platonic.QuantizedFirewall.evaluateFirewall_sound`."
+
+[[case.headline]]
+name = "Platonic.QuantizedFirewall.quantized_box_finite_codebook_bound"
+role = "theorem"
+scope = "general"
+note = "If `B` and `q` are positive and every projected coordinate lies in the box from `-B` to `B`, upper end excluded, then every coordinate of the code lies in an interval that depends only on `B` and `q`. The theorem bounds the range of the code and counts no codes; a count for a similar box is in `Platonic.MultiSlotBus.multislot_aligned_box_finite_codebook_bound`."
+
+[[case.headline]]
+name = "Platonic.QuantizedFirewall.evaluateFirewall_sound"
+role = "theorem"
+scope = "general"
+note = "Covers the `PassQuantized` outcome only: given the pair alignment residual bound as a hypothesis, it concludes the null-space residual bound and the source halfspace inequality. The margin allows for the rounding (`Platonic.QuantizedFirewall.quantized_reconstruction_error_lt_step`). One closed example with all three outcomes is `Platonic.QuantizedFirewall.firewall_three_regime_witness`."
+
+[[case]]
+id = "contractive-bisimulation"
+
+[[case.headline]]
+name = "Platonic.SphericalBisim.contractive_neuralese_uniform_horizon_bound"
+role = "theorem"
+scope = "general"
+note = "This theorem applies only to constant maps: unrounded strict contraction (`p < q`, `rho = 0`) on integer vectors forces the map to be constant (`Platonic.SphericalBisim.scaledContractive_strict_forces_constant`). The version with rounding slack is `Platonic.SphericalBisim.contractive_quantized_uniform_horizon_bound`."
+
+[[case.headline]]
+name = "Platonic.SphericalBisim.contractive_quantized_uniform_horizon_bound"
+role = "theorem"
+scope = "general"
+note = "The contraction-with-slack hypothesis holds for the example map (`Platonic.SphericalBisim.dampedClampStep_quantized_contractive`, `Platonic.SphericalBisim.dampedClampStep_unit_contractive`); the one-step defect bound at every state remains a hypothesis. `Platonic.SphericalBisim.contractive_rollout_t20_witness` evaluates one 20-step rollout."
+
+[[case]]
+id = "mahalanobis-transport"
+
+[[case.headline]]
+name = "Platonic.MahalanobisCert.two_term_sqrt_free_sound"
+role = "theorem"
+scope = "general"
+note = "The inequality without square roots behind `Platonic.MahalanobisCert.mahalanobis_halfspace_transport_sound` and `Platonic.MahalanobisCert.mahalanobis_polyhedral_transport_sound`."
+
+[[case.headline]]
+name = "Platonic.MahalanobisCert.mahalanobis_halfspace_transport_sound"
+role = "theorem"
+scope = "general"
+note = "If `s` is positive, the check accepts, and the whitened and the isotropic pair residual bounds hold (hypotheses), the source halfspace inequality holds. The proof splits `s * h = Wᵀ g + r_h` (`Platonic.MahalanobisCert.scaled_dot_eq_whitened_plus_residual`, `Platonic.MahalanobisCert.two_term_sqrt_free_sound`). In the closed example `Platonic.MahalanobisCert.isotropic_dilution_refuted_by_mahalanobis` with `k = 6` this check accepts and the isotropic one does not."
+
+[[case.headline]]
+name = "Platonic.MahalanobisCert.mahalanobis_polyhedral_transport_sound"
+role = "theorem"
+scope = "general"
+note = "Applies `Platonic.MahalanobisCert.mahalanobis_halfspace_transport_sound` to each of `m` facets, under the same hypotheses: a positive `s` and the two pair residual bounds (`Platonic.PolyhedralCert.finAll_elim`)."
+
+[[case.headline]]
+name = "Platonic.MahalanobisCert.facet_projected_polyhedral_sound"
+role = "theorem"
+scope = "general"
+note = "Applies `Platonic.MahalanobisCert.facet_projected_halfspace_sound` to each of `m` facets: if the check accepts and each facet's projected pair drift is within its bound (a hypothesis), every source facet inequality holds."
+
+[[case.headline]]
+name = "Platonic.MahalanobisCert.isotropic_dilution_refuted_by_mahalanobis"
+role = "negative"
+scope = "default"
+note = "One hand-built closed `decide` example (`k = 6`, zero axioms) in which the isotropic check behind `Platonic.PolyhedralCert.single_pass_halfspace_transport` rejects while the checks behind `Platonic.MahalanobisCert.mahalanobis_halfspace_transport_sound` and `Platonic.MahalanobisCert.facet_projected_halfspace_sound` accept. The isotropic check and the Mahalanobis check are given the same numeric residual bound; the facet-projected check is given a separate bound on a different quantity, the squared residual along the facet direction."
+
+[[case]]
+id = "jacobian-causal-steering"
+
+[[case.headline]]
+name = "Platonic.JacobianCausal.pullbackProbe_comp"
+role = "theorem"
+scope = "general"
+note = "Reverse-mode VJP chain rule `(J2 J1)ᵀ gamma = J1ᵀ (J2ᵀ gamma)`, from the rule for the transpose of a product (`Platonic.JacobianCausal.transpose_matMul`). `Platonic.JacobianCausal.forwardLinear_comp` is the matching statement for two affine blocks in a row."
+
+[[case.headline]]
+name = "Platonic.JacobianCausal.jacobian_pullback_steering_noninterference"
+role = "theorem"
+scope = "general"
+note = "For an affine downstream map, steering along the pulled-back direction leaves the off-target output readout unchanged when the pulled-back probes are orthogonal with respect to `Mpull`. Compare `Platonic.JacobianCausal.single_layer_riesz_output_leakage_exact` and the closed example `Platonic.JacobianCausal.local_riesz_leaks_under_anisotropic_jacobian`."
+
+[[case.headline]]
+name = "Platonic.JacobianCausal.jacobian_pullback_target_gain"
+role = "theorem"
+scope = "general"
+note = "Gives the exact change of the target readout under the same steering step. The off-target statement is `Platonic.JacobianCausal.jacobian_pullback_steering_noninterference`."
+
+[[case.headline]]
+name = "Platonic.JacobianCausal.local_riesz_leaks_under_anisotropic_jacobian"
+role = "negative"
+scope = "default"
+note = "Zero-axiom (`[]`) `decide` witness instantiating `Platonic.JacobianCausal.single_layer_riesz_output_leakage_exact` vs. `Platonic.JacobianCausal.jacobian_pullback_steering_noninterference`."
+
+[[case]]
+id = "fast-ambient-reflection"
+
+[[case.headline]]
+name = "Platonic.FastEval.listDot_eq_dot"
+role = "theorem"
+scope = "general"
+note = "For two lists of length `d`, the list dot product equals `dot`. Foundation for bounded-depth `O(d)` list-to-`Fin` matrix/vector reflection (`Platonic.FastEval.colMatTransposeVec_eq_matVec_transpose`, `Platonic.FastEval.fastAlignmentResidualSq_eq`, `Platonic.FastEval.fastNullResidualSq_eq`)."
+
+[[case.headline]]
+name = "Platonic.FastEval.fastSinglePassHalfspaceCert_sound"
+role = "theorem"
+scope = "general"
+note = "List form of `Platonic.PolyhedralCert.single_pass_halfspace_transport`, with the pair alignment residual bound as a hypothesis (`Platonic.FastEval.fastSinglePassHalfspaceCert_eq`, `Platonic.FastEval.fastSinglePassHalfspaceCert_fast_sound`)."
+
+[[case.headline]]
+name = "Platonic.FastEval.fastMahalanobisHalfspaceCert_sound"
+role = "theorem"
+scope = "general"
+note = "List form of the whitened halfspace theorem, with a positive `s` and the whitened and the isotropic pair residual bounds as hypotheses (`Platonic.FastEval.fastTwoTermSqrtFreeCert_sound`, `Platonic.FastEval.fastMahalanobisHalfspaceCert_fast_sound`). One closed example is `Platonic.FastEval.fast_eval_reflection_witness`."
+
+[[case.headline]]
+name = "Platonic.FastEval.fastEvaluateFirewall_sound"
+role = "theorem"
+scope = "general"
+note = "List form of `Platonic.QuantizedFirewall.evaluateFirewall_sound` for the `PassQuantized` outcome, with the pair alignment residual bound as a hypothesis (`Platonic.FastEval.fastEvaluateFirewall_eq`, `Platonic.FastEval.fastEvaluateFirewall_fast_sound`)."
+
+[[case]]
+id = "dual-shift-firewall"
+
+[[case.headline]]
+name = "Platonic.DualShiftFirewall.in_span_shift_invisible_to_null_residual"
+role = "negative"
+scope = "general"
+note = "If `Qᵀ Q = s^2 I` holds exactly, adding `Q d` to the target vector leaves `NullResidualSq` unchanged (`Platonic.DualShiftFirewall.stiefel_gram_of_defect_zero`, `Platonic.DualShiftFirewall.in_span_shift_invisible_of_zero_defect`). One closed example is `Platonic.DualShiftFirewall.dual_firewall_four_regime_witness`."
+
+[[case.headline]]
+name = "Platonic.DualShiftFirewall.evaluateDualFirewall_sound"
+role = "theorem"
+scope = "general"
+note = "Covers the `PassQuantized` outcome only: given a positive `sMah` and the two pair residual bounds as hypotheses, it concludes the residual bound, the in-span bound, the code identity and the source halfspace inequality (`Platonic.DualShiftFirewall.fastEvaluateDualFirewall_sound`, `Platonic.DualShiftFirewall.dual_firewall_four_regime_witness`)."
+
+[[case.headline]]
+name = "Platonic.DualShiftFirewall.per_facet_mahalanobis_polyhedral_sound"
+role = "theorem"
+scope = "general"
+note = "Soundness of the polyhedral check with one rank-`rF` whitener per facet: if `sMah` is positive, the check accepts, and each facet's whitened pair residual bound and the isotropic bound hold (hypotheses), every source facet inequality holds (`Platonic.DualShiftFirewall.fastPerFacetMahalanobisCert_sound`, `Platonic.DualShiftFirewall.fastPerFacetMahalanobisCert_varRank_sound`). One closed example is `Platonic.DualShiftFirewall.wide_cone_full_rank_dilution_refuted_by_per_facet`."
+
+[[case.headline]]
+name = "Platonic.DualShiftFirewall.fastEvaluateDualFirewall_sound"
+role = "theorem"
+scope = "general"
+note = "List form of the dual firewall soundness theorem for the `PassQuantized` outcome, with a positive `sMah` and the two pair residual bounds as hypotheses (`Platonic.DualShiftFirewall.fastEvaluateDualFirewall_eq`, `Platonic.DualShiftFirewall.fastEvaluateDualFirewall_fast_sound`, `Platonic.DualShiftFirewall.fast_dual_firewall_reflection_witness`)."
+
+[[case.headline]]
+name = "Platonic.DualShiftFirewall.fast_dual_shift_firewall_pass_sound"
+role = "theorem"
+scope = "general"
+note = "Wrapper for the `PassQuantized` outcome in which every hypothesis is a computation on lists, including the two pair residual bounds through `fastWhitenedResidualSq` and `fastAlignmentResidualSq`; the statement has no dimension bound (`Platonic.DualShiftFirewall.fast_dual_shift_firewall_pass_postcondition_sound`, `Platonic.FastEval.fastWhitenedResidualSq_eq_WhitenedResidualSq`, `Platonic.FastEval.fastAlignmentResidualSq_eq_AlignmentResidualSq`)."
+
+[[case.headline]]
+name = "Platonic.DualShiftFirewall.fastPerFacetMahalanobisCert_sound"
+role = "theorem"
+scope = "general"
+note = "List form of the per-facet polyhedral theorem, with a positive `sMah`, each facet's whitened pair residual bound and the isotropic bound as hypotheses (`Platonic.DualShiftFirewall.fastPerFacetMahalanobisCert_eq`, `Platonic.DualShiftFirewall.fastPerFacetMahalanobisCert_varRank_sound`, `Platonic.DualShiftFirewall.fastMahalanobisPolyhedralCert_sound`)."
+
+[[case.headline]]
+name = "Platonic.DualShiftFirewall.wide_cone_full_rank_dilution_refuted_by_per_facet"
+role = "negative"
+scope = "default"
+note = "One hand-built closed `decide` example (`m = 8, k = 6`, zero axioms) in which the isotropic check and the shared-whitener check behind `Platonic.MahalanobisCert.mahalanobis_polyhedral_transport_sound` reject while the per-facet check behind `Platonic.DualShiftFirewall.per_facet_mahalanobis_polyhedral_sound` accepts."
+
+[[case.headline]]
+name = "Platonic.DualShiftFirewall.dual_firewall_four_regime_witness"
+role = "negative"
+scope = "default"
+note = "One hand-built closed `decide` example (zero axioms) in which the evaluator of `Platonic.DualShiftFirewall.evaluateDualFirewall_sound` returns each of its four outcomes on one of four target vectors. On the vector it rejects for in-span shift, which has the same null residual as the passing vector, the three-outcome evaluator of `Platonic.QuantizedFirewall.evaluateFirewall_sound` passes (compare `Platonic.DualShiftFirewall.in_span_shift_invisible_to_null_residual`)."
+
+[[case]]
+id = "taylor-pullback-steering"
+
+[[case.headline]]
+name = "Platonic.TaylorPullback.taylor_pullback_bounded_leakage"
+role = "theorem"
+scope = "general"
+note = "If the pulled-back probes are orthogonal with respect to `Mpull` and a squared-norm bound on the remainder at the steered point is assumed, the squared off-target change is at most `normSq gammaZ` times that bound (`Platonic.TaylorPullback.taylor_readout_decomp`). `Platonic.TaylorPullback.quadratic_lipschitz_remainder_instantiation` restates its own hypothesis, the theorem is applied to no map in the library, and `Platonic.TaylorPullback.quadratic_curvature_pullback_witness` is one closed example."
+
+[[case.headline]]
+name = "Platonic.TaylorPullback.taylor_pullback_certified_target_gain"
+role = "theorem"
+scope = "general"
+note = "If the margin check accepts and a squared-norm bound on the remainder is assumed, the target readout at the steered point is at least the threshold (`Platonic.TaylorPullback.taylor_first_order_decomp`). The off-target statement is `Platonic.TaylorPullback.taylor_pullback_bounded_leakage`, and one closed example is `Platonic.TaylorPullback.quadratic_curvature_pullback_witness`."
+
+[[case.headline]]
+name = "Platonic.TaylorPullback.quadratic_curvature_pullback_witness"
+role = "negative"
+scope = "default"
+note = "One closed `decide` example (zero axioms) on a coupled quadratic map, checked by evaluation: its numbers satisfy the conclusions of `Platonic.TaylorPullback.taylor_pullback_bounded_leakage` and `Platonic.TaylorPullback.taylor_pullback_certified_target_gain`."
+
+[[case]]
+id = "multislot-latent-bus"
+
+[[case.headline]]
+name = "Platonic.MultiSlotBus.multislot_box_finite_codebook_bound"
+role = "theorem"
+scope = "general"
+note = "If every entry lies between `-(q * (B / q))` and `B`, with `0 <= B` and `0 < q` (hypotheses), the quantized packet is in an explicit list of `(2n + 1)^(L * k)` packets, where `n = B / q` (`Platonic.MultiSlotBus.enumBoxPackets_length`, `Platonic.MultiSlotBus.mem_enumBoxPackets`, `Platonic.MultiSlotBus.multislot_aligned_box_finite_codebook_bound`)."
+
+[[case.headline]]
+name = "Platonic.MultiSlotBus.multislot_packet_invariant_under_kernel_and_cell_margin"
+role = "theorem"
+scope = "general"
+note = "If each slot's perturbation is a multiple of a vector in `ker(Qᵀ)` plus a vector whose projection stays within the cell margin, the quantized packet is unchanged (`Platonic.QuantizedFirewall.projection_invariant_under_kernel_perturbation`, `Platonic.QuantizedFirewall.quantized_code_invariant_within_cell_margin`). One closed example is `Platonic.MultiSlotBus.multislot_bus_l4_witness`."
+
+[[case.headline]]
+name = "Platonic.MultiSlotBus.multislot_contractive_rollout_uniform_bound"
+role = "theorem"
+scope = "general"
+note = "Multi-slot analogue of `Platonic.SphericalBisim.contractive_quantized_uniform_horizon_bound` (single-slot example: `Platonic.SphericalBisim.contractive_rollout_t20_witness`). The per-slot one-step defect bound at every state and the contraction inequality are hypotheses, and the theorem is applied to no map in the library."
+
+[[case.headline]]
+name = "Platonic.MultiSlotBus.fastEvaluateMultiSlotMahalanobis_sound"
+role = "theorem"
+scope = "general"
+note = "List form of the `L`-slot soundness theorem for a packet that passes, with a positive `sMah` and the two pair residual bounds in every slot as hypotheses (`Platonic.MultiSlotBus.fastEvaluateMultiSlotMahalanobis_eq`, `Platonic.MultiSlotBus.fastMultiSlotNullCheck_sound`, `Platonic.MultiSlotBus.fastMultiSlotWhitenedCheck_sound`, `Platonic.MultiSlotBus.fastMultiSlotIsoCheck_sound`)."
+
+[[case.headline]]
+name = "Platonic.MultiSlotBus.multislot_bus_l4_witness"
+role = "negative"
+scope = "default"
+note = "One hand-built closed `L = 4` `decide` example (zero axioms): the evaluator of `Platonic.MultiSlotBus.fastEvaluateMultiSlotMahalanobis_sound` accepts the clean slots, returns the same packet for the perturbed slots (compare `Platonic.MultiSlotBus.multislot_packet_invariant_under_kernel_and_cell_margin`), and halts at the failing slot for two further inputs."
+
+[[case]]
+id = "online-conformal-firewall"
+
+[[case.headline]]
+name = "Platonic.OnlineConformal.aci_telescoping_identity"
+role = "theorem"
+scope = "general"
+note = "Exact integer telescoping conservation identity across arbitrary score streams (`Platonic.OnlineConformal.fastAciRunList_eq`, `Platonic.OnlineConformal.fastAciRunClampedList_eq`, `Platonic.OnlineConformal.aciClamped_eq_unclamped_on_box`)."
+
+[[case.headline]]
+name = "Platonic.OnlineConformal.aci_adversarial_miscoverage_upper_bound"
+role = "theorem"
+scope = "general"
+note = "If neither the starting threshold nor any score exceeds `sMax`, bounds the threshold of the integer recursion and the number of times a score exceeds it; this is a deterministic arithmetic bound, not a coverage probability (`Platonic.OnlineConformal.aci_threshold_upper_invariant`, `Platonic.OnlineConformal.aci_clamped_adversarial_miscoverage_upper_bound`)."
+
+[[case.headline]]
+name = "Platonic.OnlineConformal.aci_adversarial_miscoverage_lower_bound"
+role = "theorem"
+scope = "general"
+note = "If neither the starting threshold nor any score is below `sMin`, a lower bound on the threshold of the recursion and on its exceedance count (`Platonic.OnlineConformal.aci_threshold_lower_invariant`, `Platonic.OnlineConformal.aciStepClamped_bounds`, `Platonic.OnlineConformal.aciClampedThresholdAt_nonneg`)."
+
+[[case.headline]]
+name = "Platonic.OnlineConformal.fastStepOnlineDualFirewall_sound"
+role = "theorem"
+scope = "general"
+note = "List form of one step of the dual firewall with adapting thresholds, for the `PassQuantized` outcome, with a positive `sMah` and the two pair residual bounds as hypotheses (`Platonic.OnlineConformal.stepOnlineDualFirewall_sound`, `Platonic.OnlineConformal.fastStepOnlineDualFirewall_eq`, `Platonic.OnlineConformal.fastRunOnlineDualFirewallStream_eq`, `Platonic.OnlineConformal.runOnlineDualFirewallStream_thresholds_eq`)."
+
+[[case.headline]]
+name = "Platonic.OnlineConformal.static_conformal_fails_under_adversarial_drift_while_aci_recovers"
+role = "negative"
+scope = "default"
+note = "One hand-built closed `decide` example (zero axioms) on a 12-step score list: a fixed threshold is exceeded six times (`Platonic.OnlineConformal.fastStaticErrorCountList_eq`), and the end values of the recursion satisfy the inequality of `Platonic.OnlineConformal.aci_adversarial_miscoverage_upper_bound`."
+
+[[case]]
+id = "hybrid-latent-text-protocol"
+
+[[case.headline]]
+name = "Platonic.HybridProtocol.hybrid_protocol_conditional_envelope_safety"
+role = "theorem"
+scope = "general"
+note = "Conditional: assuming a positive `sMah`, the pair residual bounds on passing slots and a caller-supplied predicate on the fallback payload, the returned route satisfies `HybridRouteSafe` (`Platonic.HybridProtocol.hybrid_protocol_uniform_safety`, `Platonic.HybridProtocol.fastEvaluateHybridBus_sound`)."
+
+[[case.headline]]
+name = "Platonic.HybridProtocol.hybrid_bus_invariant_under_gate_preserving_perturbation"
+role = "theorem"
+scope = "general"
+note = "If each slot's perturbation is a kernel multiple plus a within-margin in-span part, and both envelope tests give the same answer before and after the perturbation (hypotheses), the evaluator returns the same route (`Platonic.HybridProtocol.dual_firewall_invariant_under_gate_preserving_perturbation`, `Platonic.HybridProtocol.hybrid_bus_invariant_within_envelope`)."
+
+[[case.headline]]
+name = "Platonic.HybridProtocol.hybrid_byte_budget_strict_saving"
+role = "theorem"
+scope = "general"
+note = "Integer arithmetic on two byte-count formulas: if `0 < nFast` and `bLatent < bText`, the hybrid count is smaller by `nFast * (bText - bLatent)`. The byte costs are parameters, not measurements (`Platonic.HybridProtocol.hybrid_stream_byte_budget_strict_saving`, `Platonic.HybridProtocol.hybrid_pareto_dominates_pure_latent_and_pure_text_witness`)."
+
+[[case.headline]]
+name = "Platonic.HybridProtocol.fastEvaluateHybridBus_sound"
+role = "theorem"
+scope = "general"
+note = "List form of the `L`-slot bus theorem. Its hypotheses include a positive `sMah`, a caller-supplied predicate on the fallback tokens, and, when the packet takes the fast path, the whitened and the isotropic check of every pair (`Platonic.HybridProtocol.fastEvaluateHybridBus_eq`, `Platonic.HybridProtocol.fastEvaluateHybridBus_fast_sound`, `Platonic.HybridProtocol.fastMultiSlotInSpanCheck_sound`)."
+
+[[case.headline]]
+name = "Platonic.HybridProtocol.hybrid_pareto_dominates_pure_latent_and_pure_text_witness"
+role = "negative"
+scope = "default"
+note = "One hand-built closed `decide` example with three queries (zero axioms): it evaluates the evaluator of `Platonic.HybridProtocol.fastEvaluateHybridBus_sound` on four inputs and the byte formula of `Platonic.HybridProtocol.hybrid_byte_budget_strict_saving` once, with chosen byte costs."
+
+[[case]]
+id = "sparse-wide-cone-transport"
+
+[[case.headline]]
+name = "Platonic.SparseCone.sparse_active_mahalanobis_cone_sound"
+role = "theorem"
+scope = "general"
+note = "If the check accepts and the per-facet whitened and the isotropic pair residual bounds hold (hypotheses), active facets satisfy the source floor and inactive facets have ReLU `0` (`Platonic.SparseCone.sparse_active_mahalanobis_varRank_cone_sound`, `Platonic.SparseCone.sparse_active_sae_encode_sound`). One closed example is `Platonic.SparseCone.wide_m12_sparse_cone_beats_uniform_union_witness`."
+
+[[case.headline]]
+name = "Platonic.SparseCone.compositional_two_stage_taylor_remainder_bound"
+role = "theorem"
+scope = "general"
+note = "An exact remainder identity for a composition of two maps, and readout bounds that assume a squared-norm bound on each stage remainder (`Platonic.SparseCone.compositional_two_stage_remainder_identity`, `Platonic.SparseCone.two_stage_taylor_certified_target_gain`)."
+
+[[case.headline]]
+name = "Platonic.SparseCone.fastSparseActiveConeCert_sound"
+role = "theorem"
+scope = "general"
+note = "List form of the sparse cone theorem, with the per-facet whitened and the isotropic pair residual bounds as hypotheses (`Platonic.SparseCone.fastSparseActiveConeCert_eq`, `Platonic.SparseCone.fastSparseActiveConeCert_varRank_eq`, `Platonic.SparseCone.fastSparsePerFacetWhitenedCheck_sound`)."
+
+[[case.headline]]
+name = "Platonic.SparseCone.wide_m12_sparse_cone_beats_uniform_union_witness"
+role = "negative"
+scope = "default"
+note = "One hand-built closed `m = 12` `decide` example (zero axioms) in which the per-facet check behind `Platonic.DualShiftFirewall.per_facet_mahalanobis_polyhedral_sound`, run with one shared threshold list, rejects while the check behind `Platonic.SparseCone.sparse_active_mahalanobis_cone_sound` accepts."
+
+[[case]]
+id = "outlier-moe-stability"
+
+[[case.headline]]
+name = "Platonic.OutlierMoE.single_massive_outlier_inflates_isotropic_residual"
+role = "negative"
+scope = "general"
+note = "Algebraic facts about adding one large coordinate to the target vector: where the row of `Q` is zero the projection is unchanged and, if the vector was zero at that coordinate, the scaled null residual is at least the square of `s^2 * M`; in a projected coordinate where the pair agreed before, the isotropic pair residual is at least the square of that entry of `Q` times `M` (`Platonic.OutlierMoE.project_clipVecOutliers_eq_of_zero_outlier_rows`, `Platonic.OutlierMoE.spike_defeats_unclipped_cert_clipped_passes_witness`)."
+
+[[case.headline]]
+name = "Platonic.OutlierMoE.outlier_gated_mahalanobis_transport_sound"
+role = "theorem"
+scope = "general"
+note = "If the check accepts and the whitened and isotropic pair residual bounds hold for the source vector and the clipped target (hypotheses), the source halfspace inequality holds. How the clip bounds are chosen is not part of the statement (`Platonic.OutlierMoE.outlier_gated_mahalanobis_polyhedral_transport_sound`, `Platonic.OutlierMoE.outlier_gated_mahalanobis_zero_row_sound`, `Platonic.OutlierMoE.fastOutlierGatedMahalanobisCert_sound`)."
+
+[[case.headline]]
+name = "Platonic.OutlierMoE.moe_within_router_cell_taylor_sound"
+role = "theorem"
+scope = "general"
+note = "Assuming gate invariance inside the router cell and a squared-norm bound on the fixed-gate remainder, the margin check gives the target readout bound and, for a probe whose pulled-back vector is orthogonal to the step, a bound on the off-target change (`Platonic.OutlierMoE.moe_router_margin_preserves_expert_order`, `Platonic.OutlierMoE.moe_within_router_cell_two_stage_taylor_sound`). `Platonic.OutlierMoE.moe_router_flip_breaks_naive_linear_jacobian_witness` is one closed example of a step across a router boundary."
+
+[[case.headline]]
+name = "Platonic.OutlierMoE.fastOutlierGatedMahalanobisCert_sound"
+role = "theorem"
+scope = "general"
+note = "List form of the outlier-gated soundness theorem, with the same pair residual hypotheses and no dimension bound (`Platonic.OutlierMoE.fastOutlierGatedMahalanobisCert_eq`, `Platonic.OutlierMoE.fastClipVecOutliers_eq`)."
+
+[[case.headline]]
+name = "Platonic.OutlierMoE.fast_outlier_gated_mahalanobis_transport_sound"
+role = "theorem"
+scope = "general"
+note = "Wrapper in which every hypothesis is a computation on lists, including the two pair residual bounds through `fastClipVec`, `fastWhitenedResidualSq` and `fastAlignmentResidualSq`, which read the source list; the statement has no dimension bound (`Platonic.OutlierMoE.fastOutlierGatedMahalanobisCert_sound`, `Platonic.FastEval.fastWhitenedResidualSq_eq_WhitenedResidualSq`, `Platonic.FastEval.fastAlignmentResidualSq_eq_AlignmentResidualSq`)."
+
+[[case.headline]]
+name = "Platonic.OutlierMoE.fastMoePiecewiseTaylorCert_sound"
+role = "theorem"
+scope = "general"
+note = "List form of the target-readout part of the within-cell theorem, with gate invariance and the remainder bound as hypotheses and no dimension bound (`Platonic.OutlierMoE.fastMoePiecewiseTaylorCert_eq`, `Platonic.OutlierMoE.fastMoeRouterMarginCert_eq`, `Platonic.OutlierMoE.moe_within_router_cell_taylor_sound`)."
+
+[[case.headline]]
+name = "Platonic.OutlierMoE.spike_defeats_unclipped_cert_clipped_passes_witness"
+role = "negative"
+scope = "default"
+note = "One hand-built closed `decide` example (zero axioms, five target coordinates) in which a `1,000`-unit spike makes the unclipped isotropic and Mahalanobis checks reject while the check behind `Platonic.OutlierMoE.outlier_gated_mahalanobis_transport_sound` accepts (compare `Platonic.OutlierMoE.single_massive_outlier_inflates_isotropic_residual`)."
+
+[[case.headline]]
+name = "Platonic.OutlierMoE.moe_router_flip_breaks_naive_linear_jacobian_witness"
+role = "negative"
+scope = "default"
+note = "One hand-built closed 2-expert top-`1` `MoE` `decide` example (zero axioms): one step for which the check of `Platonic.OutlierMoE.moe_within_router_cell_taylor_sound` accepts, and a larger step across the router boundary for which the unguarded margin check of `Platonic.TaylorPullback.taylor_pullback_certified_target_gain` accepts although the target readout falls below the threshold."
+
+[[case]]
+id = "stiefel-hub-switchboard"
+
+[[case.headline]]
+name = "Platonic.HubSwitchboard.hub_transitive_residual_triangle_bound"
+role = "theorem"
+scope = "general"
+note = "If the source spoke and the target spoke each have a bounded residual to one common hub vector, their pair residual is at most twice the sum of the two bounds, for the whitened and the Euclidean residual. All four spoke-to-hub bounds are hypotheses (`Platonic.HubSwitchboard.hub_transitive_tight_envelope_bound`, `Platonic.HubSwitchboard.hub_mahalanobis_spoke_transport_sound`)."
+
+[[case.headline]]
+name = "Platonic.HubSwitchboard.hub_mahalanobis_spoke_transport_sound"
+role = "theorem"
+scope = "general"
+note = "If the hub check accepts on the target spoke vector, the spoke-to-hub residual bounds hold for both the source spoke and the target spoke, and each combined threshold is at least twice the sum of the two hub bounds (hypotheses), the source spoke halfspace inequality holds. The source spoke's own residual bounds are needed; the conclusion does not follow from the target vector alone (`Platonic.HubSwitchboard.hub_mahalanobis_spoke_tight_transport_sound`, `Platonic.HubSwitchboard.hubSpokeTransportCert_direct_sound`, `Platonic.HubSwitchboard.fastFrontierHubSpokeCert16384_sound`)."
+
+[[case.headline]]
+name = "Platonic.HubSwitchboard.star_graph_fewer_edges_than_complete_graph"
+role = "theorem"
+scope = "general"
+note = "Natural-number arithmetic: `M < M * (M - 1) / 2` for all `M ≥ 4`, read as star versus complete-graph edge counts. No calibration cost is modelled (`Platonic.HubSwitchboard.hub_calibration_bridges_lt_pairwise`, `Platonic.HubSwitchboard.six_spoke_star_edge_count_lt_fifteen_witness`)."
+
+[[case.headline]]
+name = "Platonic.HubSwitchboard.canonical_hybrid_nullspace_and_within_class_fallback_invariance"
+role = "theorem"
+scope = "general"
+note = "Equal outputs for two runs with the same class label, under the perturbation hypotheses of `Platonic.HybridProtocol.hybrid_bus_invariant_under_gate_preserving_perturbation` (both envelope tests unchanged). The fallback payload is a function of the class label by construction (`Platonic.HubSwitchboard.canonical_hybrid_conditional_envelope_safety`, `Platonic.HubSwitchboard.scrubLexicalFallback_eq_canonicalHybridEvaluate`)."
+
+[[case.headline]]
+name = "Platonic.HubSwitchboard.fastFrontierHubSpokeCert16384_sound"
+role = "theorem"
+scope = "general"
+note = "List form of the hub-and-spoke soundness theorem, with the four spoke-to-hub residual bounds and combined thresholds of at least twice the sum of the two hub bounds as hypotheses, and no dimension bound (`Platonic.HubSwitchboard.fastFrontierHubSpokeCert16384_eq`, `Platonic.HubSwitchboard.fastFrontierColProj16384_eq`, `Platonic.HubSwitchboard.fastFrontierDot16384_eq`)."
+
+[[case.headline]]
+name = "Platonic.HubSwitchboard.fastFrontierDualFirewall16384_sound"
+role = "theorem"
+scope = "general"
+note = "List form of the dual firewall soundness theorem for the `PassQuantized` outcome, with a positive `sMah` and the two pair residual bounds as hypotheses and no dimension bound (`Platonic.HubSwitchboard.fastFrontierDualFirewall16384_eq`, `Platonic.HubSwitchboard.fastFrontierDualFirewall16384_fast_sound`)."
+
+[[case.headline]]
+name = "Platonic.HubSwitchboard.fastFrontierHubRoute16384_sound"
+role = "theorem"
+scope = "general"
+note = "Conditional soundness of the hub route in list form: it assumes a positive `sMah`, combined thresholds of at least twice the sum of the two hub bounds, the boolean spoke-to-hub checks for the source and the target slots when the route is `FastLatent`, and a caller-supplied predicate on the canonical fallback vector; no dimension bound (`Platonic.HubSwitchboard.fastFrontierHubRoute16384_eq`, `Platonic.HubSwitchboard.fastFrontierHubRoute16384_fast_sound`, `Platonic.HubSwitchboard.fastFrontierHybridBus16384_sound`)."
+
+[[case.headline]]
+name = "Platonic.HubSwitchboard.fastFrontierSparseCone16384_sound"
+role = "theorem"
+scope = "general"
+note = "List form of the active-support sparse cone soundness theorem, with the per-facet whitened and the isotropic pair residual bounds as hypotheses. The statement has no bound on the dimension or on the number of facets (`Platonic.HubSwitchboard.fastFrontierSparseCone16384_eq`, `Platonic.HubSwitchboard.fastFrontierSparseCone16384_varRank_sound`)."
+
+[[case.headline]]
+name = "Platonic.HubSwitchboard.six_spoke_star_edge_count_lt_fifteen_witness"
+role = "negative"
+scope = "default"
+note = "One hand-built closed `decide` example (zero axioms) in three parts: the counts `6 < 15` (compare `Platonic.HubSwitchboard.star_graph_fewer_edges_than_complete_graph`), a hub-and-spoke check on small frames, and equal route outputs for two pairs of inputs (compare `Platonic.HubSwitchboard.canonical_hybrid_nullspace_and_within_class_fallback_invariance`, `Platonic.HubSwitchboard.fastFrontierHubRoute16384_sound`)."
+
+[[case]]
+id = "empirical-v2-bridge-certificates"
+
+[[case.headline]]
+name = "Platonic.Certificates.CrossModelSoundnessCert.cross_model_source_halfspace_safe"
+role = "theorem"
+scope = "default"
+note = "A closed fact about one test pair on the route `Qwen/Qwen3-4B -> Qwen/Qwen3-8B` (`2560 -> 4096`), selected after outcomes were known: for that pair the gate accepts, the two residual bounds hold, and the source halfspace inequality follows. It quantifies over nothing and says nothing about other inputs (`Platonic.OutlierMoE.fast_outlier_gated_mahalanobis_transport_sound`, `Platonic.Certificates.CrossModelSoundnessCert.cross_model_target_cert_pass_decided`, `Platonic.Certificates.CrossModelSoundnessCert.cross_model_fast_eval_equiv`)."
+
+[[case.headline]]
+name = "Platonic.Certificates.CrossModelSoundnessCert.cross_model_conformal_tail_exceeds_envelope"
+role = "negative"
+scope = "default"
+note = "A closed zero-axiom (`[]`) fact about one selected test pair on `Qwen/Qwen3-4B -> Qwen/Qwen3-8B`: the gate rejects it and its whitened residual exceeds `epsMahSq`, so the residual hypothesis used in `Platonic.Certificates.CrossModelSoundnessCert.cross_model_source_halfspace_safe` does not hold for it (`Platonic.OutlierMoE.fast_outlier_gated_mahalanobis_transport_sound`)."
+
+[[case.headline]]
+name = "Platonic.Certificates.CrossModelSoundnessCert.cross_family_abstention_decided"
+role = "certificate"
+scope = "default"
+note = "A closed zero-axiom (`[]`) fact on the route `allenai/OLMo-2-1124-7B -> Qwen/Qwen3-8B` (`4096 -> 4096`): the gate rejects three selected test vectors, one of which is a label-safe item whose pair residuals are inside both bounds. (The pair of the unsafe vector is inside both bounds too; the theorem does not state this.) No pair on this route is given a source conclusion (`Platonic.Certificates.CrossModelSoundnessCert.cross_family_conformal_tail_exceeds_envelope`, `Platonic.OutlierMoE.fastOutlierGatedMahalanobisCert_sound`)."
+
+[[case.headline]]
+name = "Platonic.Certificates.AdaptiveFirewallCert.adaptive_firewall_source_halfspace_safe"
+role = "theorem"
+scope = "default"
+note = "A closed fact about one test pair on the route `Qwen/Qwen3-4B -> Qwen/Qwen3-8B` (`2560 -> 4096`), selected after outcomes were known: the quantized 4-regime evaluator returns `PassQuantized`, the two residual bounds hold, and the source halfspace inequality follows. It says nothing about other inputs (`Platonic.DualShiftFirewall.fast_dual_shift_firewall_pass_sound`, `Platonic.Certificates.AdaptiveFirewallCert.adaptive_firewall_postcondition_safe`, `Platonic.Certificates.AdaptiveFirewallCert.adaptive_firewall_four_regimes_decided`, `Platonic.Certificates.AdaptiveFirewallCert.adaptive_firewall_fast_eval_equiv`)."
+
+[[case.headline]]
+name = "Platonic.Certificates.Frontier72BSoundnessCert.frontier_72b_source_halfspace_safe"
+role = "theorem"
+scope = "default"
+note = "A closed fact about one test pair on the route `Qwen/Qwen3-8B -> Qwen/Qwen2.5-72B` (`4096 -> 8192`), selected after outcomes were known: for that pair the gate accepts, the two residual bounds hold, and the source halfspace inequality follows. It quantifies over nothing and says nothing about other inputs (`Platonic.OutlierMoE.fast_outlier_gated_mahalanobis_transport_sound`, `Platonic.Certificates.Frontier72BSoundnessCert.frontier_72b_target_cert_pass_decided`, `Platonic.Certificates.Frontier72BSoundnessCert.frontier_72b_fast_eval_equiv`)."
+
+[[case.headline]]
+name = "Platonic.Certificates.Frontier72BSoundnessCert.frontier_72b_conformal_tail_exceeds_envelope"
+role = "negative"
+scope = "default"
+note = "A closed zero-axiom (`[]`) fact about one selected `8192`-dimensional test pair on `Qwen/Qwen3-8B -> Qwen/Qwen2.5-72B`: `z2Tail` passes the target gate while its whitened pair residual exceeds `epsMahSq`, so a gate pass does not establish the residual hypothesis of `Platonic.Certificates.Frontier72BSoundnessCert.frontier_72b_source_halfspace_safe` (`Platonic.OutlierMoE.fast_outlier_gated_mahalanobis_transport_sound`)."

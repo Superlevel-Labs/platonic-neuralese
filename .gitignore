@@ -1,0 +1,48 @@
+# Python & virtual environments
+.venv/
+__pycache__/
+*.py[cod]
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Other local environments, tool caches and editor directories.
+# Listing a directory here keeps it out of commits. In a git checkout the two
+# pin checks (tools/check_paper_pins.py, tools/check_report_pins.py), the paper
+# build and the hygiene tests' own walks also skip a directory that a rule here
+# names; a `__pycache__` directory outside such a directory is still reported.
+# Four other checks look for bytecode with a walk of their own and read these
+# directories in any checkout: tools/gen_paper_assets.py, tools/gen_metrics.py,
+# tools/mutate_python_ast.py and tools/run_runtime_benchmarks.py. So do ten
+# tests of gate 12. In a copy without `.git` (a source archive) every check
+# reads them like any other directory (see CONTRIBUTING.md).
+venv/
+env/
+.tox/
+.ruff_cache/
+.mypy_cache/
+.idea/
+.vscode/
+
+# Lean 4 / Lake build outputs
+.lake/
+lake-manifest.json
+
+# Rust Cargo & compiled FFI artifacts
+runtime/platonic_fastcert_rs/target/
+runtime/platonic_fastcert_rs/Cargo.lock
+runtime/build/
+*.so
+*.dylib
+*.dll
+
+# OS metadata
+.DS_Store
+._*
+
+# Paper build outputs (PDF, LaTeX intermediates, arXiv upload tarball)
+paper/build/
+
+# Local tool scratch and v2 activation/dataset caches
+.superpowers/
+experiments/v2/.cache/

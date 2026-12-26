@@ -1,0 +1,11 @@
+name = "platonic"
+version = "2.0.0"
+defaultTargets = ["Platonic"]
+
+[[lean_lib]]
+name = "Platonic"
+globs = ["Platonic", "Platonic.+"]
+# One theorem is elaborated and kernel-checked at a time, so that the large certificate
+# checks never have two evaluations in memory at once. Lake keeps weak arguments out of
+# the build trace.
+weakLeanArgs = ["-DElab.async=false"]

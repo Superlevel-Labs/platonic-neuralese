@@ -1,0 +1,138 @@
+% Shared theorem environments, mathematical macros, and mechanical pin helpers
+% for the Platonic Neuralese arXiv monograph (pure ASCII, pdflatex + tectonic safe).
+
+% The captions of the tables stand above them, and the article class puts all the space above the
+% caption and none below it. Here it is divided evenly.
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{5pt}
+
+% ----------------------------------------------------------------------------
+% 1. Mechanical Metric & Lean-Identifier Pinning Primitives
+% ----------------------------------------------------------------------------
+\newcommand{\PinDef}[4]{%
+  \expandafter\newcommand\csname PlatonicPin@#1\endcsname{#2}%
+}
+% In math mode TeX sets a comma as punctuation, with a space after it. In a pinned number such as
+% 8,192 the comma separates thousands, so it is set there as an ordinary symbol.
+\newcommand{\Pin}[1]{%
+  \ifcsname PlatonicPin@#1\endcsname
+    \ifmmode
+      {\mathcode`\,="013B \csname PlatonicPin@#1\endcsname}%
+    \else
+      \csname PlatonicPin@#1\endcsname
+    \fi
+  \else
+    \PackageError{platonic}{Undefined Pin slug `#1'}{Verify slug in paper/generated/pins.tex}%
+  \fi
+}
+\ExplSyntaxOn
+\tl_new:N \l__platonic_leanid_tl
+\tl_const:Nx \c__platonic_us_sub_tl { \char_generate:nn { 95 } { 8 } }
+\tl_const:Nx \c__platonic_us_other_tl { \char_generate:nn { 95 } { 12 } }
+\cs_new_protected:Npn \__platonic_render_leanid:n #1
+ {
+  \group_begin:
+  \small\ttfamily
+  \tl_set:Nn \l__platonic_leanid_tl { #1 }
+  \exp_args:NNV \tl_replace_all:Nnn \l__platonic_leanid_tl \c__platonic_us_sub_tl { \textunderscore\allowbreak }
+  \exp_args:NNV \tl_replace_all:Nnn \l__platonic_leanid_tl \c__platonic_us_other_tl { \textunderscore\allowbreak }
+  \tl_replace_all:Nnn \l__platonic_leanid_tl { . } { .\allowbreak }
+  \regex_replace_all:nnN { ([a-z0-9])([A-Z]) } { \1\c{allowbreak}\2 } \l__platonic_leanid_tl
+  \tl_use:N \l__platonic_leanid_tl
+  \group_end:
+ }
+\NewDocumentCommand{\LeanId}{m}
+ {
+  \mode_if_math:TF
+   { \text { \__platonic_render_leanid:n { #1 } } }
+   { \__platonic_render_leanid:n { #1 } }
+ }
+\ExplSyntaxOff
+\pdfstringdefDisableCommands{\def\LeanId#1{#1}}
+\DeclareRobustCommand{\_}{\ifmmode\sb\else\textunderscore\allowbreak\fi}
+
+% ----------------------------------------------------------------------------
+% 2. Okabe-Ito Palette & Key Takeaways Callout Box
+% ----------------------------------------------------------------------------
+\definecolor{oiBlue}{RGB}{0,114,178}
+\definecolor{oiOrange}{RGB}{230,159,0}
+\definecolor{oiGreen}{RGB}{0,158,115}
+\definecolor{oiVermilion}{RGB}{213,94,0}
+\definecolor{oiPurple}{RGB}{204,121,167}
+\definecolor{oiSky}{RGB}{86,180,233}
+\definecolor{oiNavy}{RGB}{22,42,74}
+\definecolor{oiGray}{RGB}{115,120,128}
+\definecolor{oiGrid}{RGB}{226,230,236}
+\definecolor{oiPanel}{RGB}{249,250,252}
+
+\newsavebox{\PlatonicTakeawaysBox}
+\newif\ifPlatonicAutoItemize
+\makeatletter
+\newenvironment{keytakeaways}{%
+  \par\vspace{0.65\baselineskip}\noindent
+  \begingroup
+  \setlength{\fboxsep}{8pt}%
+  \setlength{\fboxrule}{0.9pt}%
+  \begin{lrbox}{\PlatonicTakeawaysBox}%
+  \begin{minipage}{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}%
+    \setlength{\parskip}{3pt}%
+    {\sffamily\bfseries\small\textcolor{oiNavy}{Key Takeaways}}\par\vspace{2pt}%
+    \small
+    \@ifnextchar\item{%
+      \global\PlatonicAutoItemizetrue
+      \begin{itemize}[leftmargin=1.5em,itemsep=2.5pt,topsep=2pt,parsep=0pt]%
+    }{%
+      \global\PlatonicAutoItemizefalse
+    }%
+}{%
+    \ifPlatonicAutoItemize
+      \end{itemize}%
+    \fi
+  \end{minipage}%
+  \end{lrbox}%
+  \fcolorbox{oiBlue}{oiPanel}{\usebox{\PlatonicTakeawaysBox}}%
+  \endgroup
+  \par\vspace{0.65\baselineskip}%
+}
+\makeatother
+
+% ----------------------------------------------------------------------------
+% 3. AMS Theorem Environments (Numbered Within Section)
+% ----------------------------------------------------------------------------
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% ----------------------------------------------------------------------------
+% 4. Canonical Mathematical Notation
+% ----------------------------------------------------------------------------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\St}{\mathrm{St}}
+\newcommand{\Ogroup}{\mathrm{O}}
+\newcommand{\norm}[1]{\left\lVert #1 \right\rVert}
+\newcommand{\abs}[1]{\left\lvert #1 \right\rvert}
+\newcommand{\ip}[2]{\left\langle #1, #2 \right\rangle}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\spanop}{span}
+\DeclareMathOperator{\kerop}{ker}
+\newcommand{\ediv}{\mathbin{\mathrm{div}}}
+\newcommand{\emod}{\mathbin{\mathrm{mod}}}
+\DeclareMathOperator{\clip}{clip}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\MI}{I}

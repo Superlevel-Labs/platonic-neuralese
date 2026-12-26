@@ -1,0 +1,86 @@
+\section{Proof-Carrying Receipt Wire Specification (v2.0)}\label{app:pcr-spec}
+
+This appendix gives the byte-level wire layout for the Rust reference verifier crate (\texttt{platonic\_fastcert\_rs} v2.0.0) and Python codec (\texttt{python/platonic/receipt\_codec.py}), following \texttt{docs/PCR\_SPEC.md} v2.0. The verifier is an unaudited research prototype (\Cref{sec:runtime}). All multi-byte integers are serialized in two's-complement little-endian order (\texttt{i64\_le}, \texttt{i128\_le}, \texttt{u32\_le}, \texttt{u64\_le}). Zero-dependency modules \texttt{arith.rs}, \texttt{ed25519.rs}, \texttt{receipt.rs}, and \texttt{bin/platonic\_verify.rs} declare \texttt{\#![forbid(unsafe\_code)]}; \texttt{unsafe} raw-slice conversion is confined to the \texttt{extern "C"} shims in \texttt{src/lib.rs}, which wrap each entry point in \texttt{catch\_unwind} (unwinding panics only; aborts are not caught).
+
+\subsection{Operator Weights Bundle (\texttt{PLATWT01} / \texttt{.pcrw})}\label{app:pcrw}
+
+Every \texttt{.pcrw} bundle associates two FIPS~180-4 SHA-256 digests:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+  \item \texttt{body\_sha256}: \texttt{SHA-256(bytes[0 .. 40 + payload\_len])}, stored in trailing 32 bytes \texttt{[40 + payload\_len .. 72 + payload\_len)} and compared with the recomputed digest upon loading (\texttt{ERR\_PCRW\_SHA256\_MISMATCH}). This is an unkeyed integrity check, not authentication.
+  \item \texttt{file\_sha256}: \texttt{SHA-256(bytes[0 .. 72 + payload\_len])} over the complete bundle including its trailing digest; both \texttt{PLATPCR1} and \texttt{PLATPCR2} bind \texttt{weights\_sha256 = file\_sha256}.
+\end{itemize}
+
+\begin{table}[htbp]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{4.5pt}
+  \caption{Fixed 40-byte header and 120-byte scalar parameter block of \texttt{PLATWT01} (\texttt{.pcrw}).}
+  \label{tab:pcrw-header}
+  \begin{tabular}{rrlll}
+    \toprule
+    Offset & Width (B) & Type & Field & Constraints \\
+    \midrule
+    0  & 8  & \texttt{[u8; 8]} & \texttt{magic}          & Exact ASCII \texttt{"PLATWT01"} \\
+    8  & 4  & \texttt{u32\_le} & \texttt{format\_version}& Must equal 2 (\texttt{v1} rejected with \nolinkurl{ERR_PCRW_UNSUPPORTED_VERSION}) \\
+    12 & 4  & \texttt{u32\_le} & \texttt{d2}             & Target ambient dimension ($\ge 1$) \\
+    16 & 4  & \texttt{u32\_le} & \texttt{k}              & Shared subspace rank ($\ge 1$) \\
+    20 & 4  & \texttt{u32\_le} & \texttt{r}              & Residual Mahalanobis whitener rows ($\ge 0$) \\
+    24 & 4  & \texttt{u32\_le} & \texttt{r\_span}        & In-span OOD whitener rows ($\ge 0$; 0 omits \texttt{mu\_span}) \\
+    28 & 4  & \texttt{u32\_le} & \texttt{n\_heads}       & Readout head count ($\ge 1$) \\
+    32 & 8  & \texttt{u64\_le} & \texttt{payload\_len}   & Exact byte length of scalars + row-major tensors \\
+    \midrule
+    40  & 8  & \texttt{i64\_le}  & \texttt{s}              & Integer Stiefel scale factor ($s^2, s^4$ checked) \\
+    48  & 16 & \texttt{i128\_le} & \texttt{s\_mah}         & Mahalanobis dual-residual scale factor \\
+    64  & 16 & \texttt{i128\_le} & \texttt{s\_span}        & In-span shift scale factor (should be $> 0$ if \texttt{r\_span} $> 0$; not checked) \\
+    80  & 16 & \texttt{i128\_le} & \texttt{q\_step}        & Quantization step $q$ ($\le 0$ abstains fail-closed) \\
+    96  & 16 & \texttt{i128\_le} & \texttt{eps\_mah\_sq}   & Squared Mahalanobis radius budget \\
+    112 & 16 & \texttt{i128\_le} & \texttt{eps\_iso\_sq}   & Squared isotropic dual-residual budget \\
+    128 & 16 & \texttt{i128\_le} & \texttt{eps\_null\_sq}  & Squared orthogonal null-space threshold \\
+    144 & 16 & \texttt{i128\_le} & \texttt{eps\_span\_sq}  & Squared in-span OOD threshold \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\noindent
+Directly after the 120-byte scalar block, without padding or reserved words, contiguous row-major tensors occupy \texttt{[160 .. 40 + payload\_len)} in strict order: \texttt{Q} (\texttt{d2 * k * 8} B, \texttt{i64\_le}), \texttt{W} (\texttt{r * k * 8} B, 0 when \texttt{r == 0}), \texttt{W\_span} (\texttt{r\_span * k * 8} B), \texttt{mu\_span} (\texttt{n\_heads * k * 16} B \texttt{i128\_le}; 0 B when \texttt{r\_span == 0}, and then the Python decoder gives an empty list and the Rust decoder zeros), \texttt{H\_heads} (\texttt{n\_heads * k * 8} B), \texttt{G\_heads} (\texttt{n\_heads * r * 8} B), and \texttt{tau\_heads} (\texttt{n\_heads * 16} B \texttt{i128\_le}). Exact \texttt{payload\_len} equals:
+\begin{verbatim}
+120 + 8*(d2*k + r*k + r_span*k + n_heads*k + n_heads*r)
+    + (0 if r_span == 0 else 16*n_heads*k) + 16*n_heads
+\end{verbatim}
+
+\subsection{Shared Tags, Bounds, and \texttt{PLATPCR1} / \texttt{PLATPCR2} Headers}\label{app:pcr2}
+
+Both receipt formats share \nolinkurl{MAX_PCR_SLOTS = 4096} and \nolinkurl{MAX_STREAM_FRAME_BYTES = 67,108,864} (64~MiB). Mode tags are 0 (\nolinkurl{PCR_MODE_SINGLE_SLOT}, requiring \texttt{n\_slots == 1}) and 1 (\nolinkurl{PCR_MODE_MULTISLOT}, requiring $1 \le \texttt{n\_slots} \le 4096$). Slot decision tags are 0 (\texttt{PassQuantized}), 1 (\texttt{AbstainMargin}), 2 (\texttt{RejectNullAnomaly}), 3 (\texttt{RejectInSpanShift}), and 255 (\nolinkurl{UnevaluatedAfterHalt}, valid strictly past \texttt{halted\_slot}). Fixed-width unauthenticated \texttt{PLATPCR1} (72-byte header) is rejected under any signed verifier policy (\texttt{--pubkey}, \texttt{--keyring}, \texttt{--state-file}, or \texttt{min\_epoch > 0}).
+
+\begin{table}[htbp]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{4.5pt}
+  \caption{Fixed 176-byte \texttt{PLATPCR2} header preceding canonical zigzag-LEB128 payload and 32-byte digest.}
+  \label{tab:pcr2-header}
+  \begin{tabular}{rrlll}
+    \toprule
+    Offset & Width (B) & Type & Field & Constraints \\
+    \midrule
+    0   & 8  & \texttt{[u8; 8]}  & \texttt{magic}           & Exact ASCII \texttt{"PLATPCR2"} \\
+    8   & 4  & \texttt{u32\_le}  & \texttt{format\_version} & Must equal 2 \\
+    12  & 1  & \texttt{u8}       & \texttt{mode}            & 0 (single-slot) or 1 (multi-slot) \\
+    13  & 1  & \texttt{u8}       & \texttt{overall\_decision}& Validated against \texttt{mode} and \texttt{halted\_slot} \\
+    14  & 1  & \texttt{u8}       & \texttt{auth\_flags}     & 0 (unsigned) or 1 (\texttt{PCR2\_AUTH\_ED25519}) \\
+    15  & 1  & \texttt{u8}       & \texttt{reserved}        & Must equal 0 \\
+    16  & 4  & \texttt{u32\_le}  & \texttt{halted\_slot}    & \texttt{0xFFFFFFFF} if passed, else halted index \\
+    20  & 4  & \texttt{u32\_le}  & \texttt{d2}              & Checked against \texttt{weights.d2} prior to allocation \\
+    24  & 4  & \texttt{u32\_le}  & \texttt{k}               & Checked against \texttt{weights.k} prior to allocation \\
+    28  & 4  & \texttt{u32\_le}  & \texttt{n\_slots}        & $1 \le \texttt{n\_slots} \le 4096$ \\
+    32  & 8  & \texttt{u64\_le}  & \texttt{payload\_len}    & Must satisfy $176 + \texttt{payload\_len} + 32 \le 64\text{ MiB}$ \\
+    40  & 8  & \texttt{u64\_le}  & \texttt{epoch\_id}       & $\ge \texttt{min\_epoch}$ and $> \texttt{prev\_epoch}$ under ratchet \\
+    48  & 32 & \texttt{[u8; 32]} & \texttt{weights\_sha256} & Must match \texttt{.pcrw} \texttt{file\_sha256} \\
+    80  & 32 & \texttt{[u8; 32]} & \texttt{producer\_pubkey}& Canonical Ed25519 key, not of small order \\
+    112 & 64 & \texttt{[u8; 64]} & \texttt{ed25519\_sig}    & Canonical RFC 8032 signature $R \parallel S$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Pre-Allocation Guards, Small-Order Key Rejection, and Epoch Ratchet}\label{app:pcr-guards}
+
+Prior to allocating \texttt{z2\_slots} or \texttt{claimed\_codes}, \texttt{PLATPCR2} parsers verify \texttt{n\_slots <= 4096}, non-overflowing \texttt{checked\_mul} counts, and minimal varint byte capacity $176 + \texttt{n\_slots} + \texttt{n\_slots}(d_2 + k) \le 176 + \texttt{payload\_len}$. Signed \texttt{PLATPCR2} verification signs the domain-separated 74-byte prefix \texttt{"PLATPCR2-SIG-V1\textbackslash{}0"} $\parallel \texttt{weights\_sha256} \parallel \texttt{epoch\_id} \parallel \texttt{mode} \parallel \texttt{overall\_decision} \parallel \texttt{halted\_slot} \parallel d_2 \parallel k \parallel \texttt{n\_slots} \parallel \texttt{payload}$, checks $S < L$ and $y < 2^{255}-19$, and rejects the eight small-order points ($[8]A = (0, 1)$) as public keys. Keys with a torsion component (mixed order) and a small-order $R$ are accepted, as in RFC~8032, and the verification equation is the cofactorless one. Without \texttt{--pubkey} or \texttt{--keyring} the signature is checked only against the key carried in the frame, which authenticates nothing. Streaming runs use 4-byte \texttt{u32\_le} length-prefixed stdin frames capped at 64~MiB; in \texttt{--weights} mode, \texttt{--monotonic-epochs} and \texttt{--state-file} require a pinned \texttt{--pubkey} (\nolinkurl{ERR_CLI_RATCHET_REQUIRES_PINNED_KEY}); persistent replay monotonicity rejects symlinks on \texttt{<path>.lock} and \texttt{<path>} via \texttt{symlink\_metadata} plus Unix \texttt{O\_NOFOLLOW}, uses OS-level \texttt{std::fs::File::try\_lock} advisory locking (the kernel releases the lock when the process ends, also after \texttt{SIGTERM} or \texttt{SIGKILL}, so the lock file is never deleted), and commits state via \texttt{fs::rename} in \texttt{EpochRatchetStore}; a missing state file is read as an empty ratchet, so losing or deleting it re-opens replay of every epoch accepted so far, and the file has no integrity protection beyond filesystem permissions. Exit codes are 0 (\texttt{EXIT\_OK}), 1 (\texttt{EXIT\_TAMPER\_OR\_CORRUPT}), 2 (\texttt{EXIT\_DECISION\_MISMATCH}), and 3 (\texttt{EXIT\_OVERFLOW}). Some runs end outside this list. An argument that is not valid UTF-8, or a \texttt{--repeat} value too large for memory, ends the process with exit code 101 or an abort before any verdict, and the state file is not written. One-shot \texttt{verify} also panics and exits with code 101 when the write of its verdict fails, as when standard output is a pipe or socket whose reader has gone away. Under \texttt{--state-file} the epoch has been committed by then, so the receipt is consumed without a delivered verdict. With standard output closed outright the run instead exits with its normal code and writes nothing to standard output, so the exit code is all that is delivered; the epoch is committed in that case too (\texttt{docs/PCR\_SPEC.md}, Known Limitations).

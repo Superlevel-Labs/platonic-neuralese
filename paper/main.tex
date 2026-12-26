@@ -1,0 +1,86 @@
+% Platonic Neuralese v2.0 Monograph (LaTeX driver, pure ASCII). Built and gated with tectonic (XeTeX); no gate compiles the pdfLaTeX branch below.
+\ifdefined\XeTeXversion\else\pdfoutput=1\fi
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=1in]{geometry}
+\ifdefined\XeTeXversion
+\else
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+  \usepackage{microtype}
+  % T1 typewriter fonts turn a double hyphen into an en dash; keep command-line flags literal.
+  \DisableLigatures{encoding = T1, family = tt*}
+\fi
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{bm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{listings}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\hypersetup{%
+  pdftitle={Platonic Safe-Latent Firewalls: Certified Conditional Subspace Transport, Null-Space Elimination, and Empirical Boundaries Across Heterogeneous Models (v2.0)},%
+  pdfauthor={Connor Barnhill},%
+  pdfsubject={Conditional subspace transport, conformal calibration, and runtime receipt checks across heterogeneous neural models},%
+  pdfkeywords={Platonic Representation Hypothesis, Lean 4, conformal prediction, steganography, sparse autoencoders, Mixture-of-Experts, Ed25519}%
+}
+\usepackage[nameinlink,noabbrev]{cleveref}
+
+% Allow clean line breaks inside long Lean 4 identifiers (\LeanId{Platonic.*}) and URLs.
+\makeatletter
+\g@addto@macro{\UrlBreaks}{%
+  \do\_\do\.\do\-\do\/\do\:%
+  \do\0\do\1\do\2\do\3\do\4\do\5\do\6\do\7\do\8\do\9%
+  \do\a\do\b\do\c\do\d\do\e\do\f\do\g\do\h\do\i\do\j\do\k\do\l\do\m%
+  \do\n\do\o\do\p\do\q\do\r\do\s\do\t\do\u\do\v\do\w\do\x\do\y\do\z%
+  \do\A\do\B\do\C\do\D\do\E\do\F\do\G\do\H\do\I\do\J\do\K\do\L\do\M%
+  \do\N\do\O\do\P\do\Q\do\R\do\S\do\T\do\U\do\V\do\W\do\X\do\Y\do\Z%
+}
+\makeatother
+\Urlmuskip=0mu plus 1mu\relax
+\emergencystretch=2.5em
+
+\input{macros}
+\input{generated/pins}
+
+\begin{document}
+
+\input{metadata}
+
+\newpage
+\tableofcontents
+\newpage
+
+\input{sections/01_introduction}
+\input{sections/02_related_work}
+\input{sections/03_stiefel_hub_geometry}
+\input{sections/04_threat_model_and_stego}
+\input{sections/05_conformal_safety}
+\input{sections/06_rollouts_lora_and_moe}
+\input{sections/07_lean_formalization}
+\input{sections/08_rust_pcr_runtime}
+\input{sections/09_limitations_conclusion}
+
+\IfFileExists{references.bib}{%
+  \bibliographystyle{plain}%
+  \bibliography{references}%
+}{%
+  \input{main.bbl}%
+}
+
+\appendix
+\input{appendices/A_headline_theorems}
+\input{appendices/B_pcr_wire_protocol}
+\input{appendices/C_reproducibility_ledger}
+
+\end{document}

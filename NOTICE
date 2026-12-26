@@ -1,0 +1,58 @@
+platonic-neuralese
+Copyright 2026 Superlevel Labs, Inc.
+
+Licensed under the Apache License, Version 2.0. See the file LICENSE.
+
+The licence covers this repository's own code and text. The models and
+datasets used by the experiments are not part of this distribution and stay
+under their own terms; docs/DATA_AND_MODELS.md lists them.
+
+
+1. Verification tooling adapted from lean-shields
+
+tools/AxiomReport.lean and tools/gen_metrics.py, and the formats of
+docs/headlines.toml and docs/metrics.md, are adapted from lean-shields
+(https://github.com/Superlevel-Labs/lean-shields), which is published under
+the Apache License, Version 2.0. Parts of both tool files are identical to
+lines of the lean-shields files of the same names, and parts of
+tools/gen_metrics.py, mainly the function load_headlines, to lines of its
+tools/gen_axiom_report.py. The short Lean audit in scripts/run_lean_check.sh
+(option --identifiability) is a reduced form of the gate in
+tools/AxiomReport.lean, and some of its lines are identical to lines of the
+lean-shields file. The NOTICE file of lean-shields carries this copyright
+line:
+
+    Copyright 2026 Superlevel Labs, Inc.
+
+
+2. Cryptographic code
+
+The Rust crate has no dependencies, and no third-party source file is
+included for this code. The SHA-256, SHA-512 and Ed25519 code in
+runtime/platonic_fastcert_rs/src/ and the Ed25519 code in
+python/platonic/receipt_codec.py were written for this project, with AI
+coding assistants. They are not an original design. They implement
+FIPS 180-4 and RFC 8032 and follow these published works:
+
+  - the radix-2^51 field arithmetic of curve25519-donna-c64 by Adam Langley
+    (its header reads: copyright 2008 Google Inc., released into the public
+    domain, derived from public-domain code by Daniel J. Bernstein);
+  - the exponentiation addition chain and the naming of the SUPERCOP "ref10"
+    Ed25519 implementation by Daniel J. Bernstein, Niels Duif, Tanja Lange,
+    Peter Schwabe and Bo-Yin Yang (public domain);
+  - the extended-coordinate point formulas of Hisil, Wong, Carter and Dawson
+    (2008), as given in RFC 8032, section 5.1.4;
+  - the illustrative Python of RFC 8032, section 6 (S. Josefsson and
+    I. Liusvaara, January 2017), for the decomposition and the names of the
+    Python functions.
+
+Some names and the layout of a few helpers also follow conventions used in
+curve25519-dalek (BSD 3-Clause; isis agora lovecruft, Henry de Valence) and
+in the Go standard library's edwards25519 package (BSD 3-Clause; The Go
+Authors). One block of 16 lines, the canonical reduction in fe_to_bytes in
+ed25519.rs, has the same statement sequence as the corresponding block in
+both. A comparison made before release found no copied source text of
+either; SECURITY.md says what that comparison covered.
+
+Test vectors are from RFC 8032, section 7.1, and from the examples published
+with FIPS 180.

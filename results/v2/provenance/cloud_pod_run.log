@@ -1,0 +1,730 @@
+[2026-11-19T01:32:50Z] === STARTING CLOUD 2x H100 POD SUITE ===
+[2026-11-19T01:32:50Z] [bootstrap] checking Rust/Cargo toolchain...
+info: downloading installer
+info: profile set to minimal
+info: default host tuple is x86_64-unknown-linux-gnu
+info: syncing channel updates for stable-x86_64-unknown-linux-gnu
+info: latest update on 2026-11-12 for version 1.100.0 (0ef1bc386 2026-11-09)
+info: downloading 3 components
+info: default toolchain set to stable-x86_64-unknown-linux-gnu
+
+  stable-x86_64-unknown-linux-gnu installed - rustc 1.100.0 (0ef1bc386 2026-11-09)
+
+
+Rust is installed now. Great!
+
+To get started you may need to restart your current shell.
+This would reload your PATH environment variable to include
+Cargo's bin directory ($HOME/.cargo/bin).
+
+To configure your current shell, you need to source the
+corresponding env file under $HOME/.cargo.
+
+Consider running the right command for your shell (note the leading DOT):
+. "$HOME/.cargo/env" # For sh/ash/dash/pdksh/bash
+cargo:rerun-if-env-changed=CC_x86_64-unknown-linux-gnu
+CC_x86_64-unknown-linux-gnu = None
+cargo:rerun-if-env-changed=CC_x86_64_unknown_linux_gnu
+CC_x86_64_unknown_linux_gnu = None
+cargo:rerun-if-env-changed=HOST_CC
+HOST_CC = None
+cargo:rerun-if-env-changed=CC
+CC = None
+cargo:rerun-if-env-changed=CC_ENABLE_DEBUG_OUTPUT
+cargo:rerun-if-env-changed=CPATH
+cargo:rerun-if-env-changed=C_INCLUDE_PATH
+cargo:rerun-if-env-changed=CPLUS_INCLUDE_PATH
+cargo:rerun-if-env-changed=OBJC_INCLUDE_PATH
+cargo:rerun-if-env-changed=OBJCPLUS_INCLUDE_PATH
+cargo:rerun-if-env-changed=COMPILER_PATH
+cargo:rerun-if-env-changed=SOURCE_DATE_EPOCH
+cargo:rerun-if-env-changed=GCC_EXEC_PREFIX
+cargo:rerun-if-env-changed=CRATE_CC_NO_DEFAULTS
+CRATE_CC_NO_DEFAULTS = None
+cargo:rerun-if-env-changed=CFLAGS
+CFLAGS = None
+cargo:rerun-if-env-changed=HOST_CFLAGS
+HOST_CFLAGS = None
+cargo:rerun-if-env-changed=CFLAGS_x86_64_unknown_linux_gnu
+CFLAGS_x86_64_unknown_linux_gnu = None
+cargo:rerun-if-env-changed=CFLAGS_x86_64-unknown-linux-gnu
+CFLAGS_x86_64-unknown-linux-gnu = None
+rustc 1.100.0 (0ef1bc386 2026-11-09)
+cargo 1.100.0 (3acc79c0c 2026-11-05)
+[2026-11-19T01:33:05Z] [bootstrap] syncing Python environment via uv...
+Using CPython 3.12.3 interpreter at: /usr/local/bin/python3
+Creating virtual environment at: .venv
+Resolved 81 packages in 2ms
+Downloading pydantic-core (2.2MiB)
+Downloading pygments (1.2MiB)
+Downloading networkx (2.0MiB)
+Downloading nvidia-cuda-cupti (11.4MiB)
+Downloading nvidia-cufile (1.3MiB)
+Downloading sympy (6.0MiB)
+Downloading numpy (16.0MiB)
+Downloading triton (272.4MiB)
+Downloading transformers (12.7MiB)
+Downloading pandas (11.5MiB)
+Downloading nvidia-cuda-cccl (3.9MiB)
+Downloading nvidia-cusolver (217.4MiB)
+Downloading nvidia-cufft (208.1MiB)
+Downloading torch (514.2MiB)
+Downloading nvidia-nvshmem-cu13 (129.1MiB)
+Downloading hf-xet (4.1MiB)
+Downloading cuda-bindings (8.0MiB)
+Downloading scikit-learn (8.7MiB)
+Downloading nvidia-nvjitlink (44.5MiB)
+Downloading nvidia-nccl-cu13 (206.0MiB)
+Downloading pyarrow (52.5MiB)
+Downloading nvidia-cusparse (144.0MiB)
+Downloading nvidia-cuda-nvrtc (44.8MiB)
+Downloading pillow (6.8MiB)
+Downloading nvidia-cublas (386.1MiB)
+Downloading scipy (33.7MiB)
+Downloading tokenizers (3.2MiB)
+Downloading nvidia-cudnn-cu13 (495.1MiB)
+Downloading nvidia-cusparselt-cu13 (162.3MiB)
+Downloading nvidia-cuda-runtime (2.2MiB)
+ Downloaded pygments
+ Downloaded nvidia-cufile
+ Downloaded networkx
+ Downloaded pydantic-core
+ Downloaded nvidia-cuda-runtime
+ Downloaded tokenizers
+ Downloaded nvidia-cuda-cccl
+ Downloaded hf-xet
+ Downloaded sympy
+ Downloaded pillow
+ Downloaded cuda-bindings
+ Downloaded scikit-learn
+ Downloaded nvidia-cuda-cupti
+ Downloaded pandas
+ Downloaded transformers
+ Downloaded numpy
+ Downloaded scipy
+ Downloaded nvidia-nvjitlink
+ Downloaded nvidia-cuda-nvrtc
+ Downloaded pyarrow
+ Downloaded nvidia-nvshmem-cu13
+ Downloaded nvidia-cusparse
+ Downloaded nvidia-cusparselt-cu13
+ Downloaded nvidia-nccl-cu13
+ Downloaded nvidia-cufft
+ Downloaded nvidia-cusolver
+ Downloaded triton
+ Downloaded nvidia-cublas
+ Downloaded nvidia-cudnn-cu13
+ Downloaded torch
+Prepared 78 packages in 1m 30s
+Installed 78 packages in 1.13s
+ + accelerate==1.16.0
+ + annotated-doc==0.0.6
+ + annotated-types==0.8.0
+ + anyio==4.16.0
+ + click==8.5.1
+ + cloudpickle==3.1.2
+ + cuda-bindings==13.5.0
+ + cuda-pathfinder==1.9.0
+ + cuda-toolkit==13.2.2
+ + datasets==5.2.0
+ + dill==0.4.1
+ + filelock==4.2.10
+ + fsspec==2026.9.0
+ + h11==0.16.0
+ + hf-xet==1.8.0
+ + httpcore2==2.16.2
+ + httpx2==2.16.2
+ + huggingface-hub==2.4.0
+ + idna==3.20
+ + iniconfig==2.3.1
+ + jinja2==3.1.6
+ + joblib==1.6.0
+ + markdown-it-py==4.3.0
+ + markupsafe==3.0.4
+ + mdurl==0.1.2
+ + mpmath==1.3.0
+ + multiprocess==0.70.19
+ + narwhals==2.28.0
+ + networkx==3.7
+ + numpy==2.5.4
+ + nvidia-cublas==13.4.1.3
+ + nvidia-cuda-cccl==13.3.5.0.6
+ + nvidia-cuda-cupti==13.2.86
+ + nvidia-cuda-nvrtc==13.2.86
+ + nvidia-cuda-runtime==13.2.86
+ + nvidia-cudnn-cu13==9.26.0.51
+ + nvidia-cufft==12.2.0.57
+ + nvidia-cufile==1.17.1.22
+ + nvidia-cusolver==12.2.0.11
+ + nvidia-cusparse==12.7.10.12
+ + nvidia-cusparselt-cu13==0.8.1
+ + nvidia-nccl-cu13==2.30.7
+ + nvidia-nvjitlink==13.5.37
+ + nvidia-nvshmem-cu13==3.7.2
+ + nvidia-nvtx==13.2.86
+ + packaging==26.3
+ + pandas==3.1.1
+ + peft==0.21.3
+ + pillow==13.0.0
+ + pluggy==1.7.0
+ + psutil==7.2.2
+ + pyarrow==26.0.1
+ + pydantic==2.14.3
+ + pydantic-core==2.50.4
+ + pygments==2.21.0
+ + pytest==9.2.0
+ + python-dateutil==4.0.0
+ + pyyaml==6.0.3
+ + regex==2026.11.15
+ + rich==15.0.0
+ + safetensors==0.8.0
+ + scikit-learn==1.9.1
+ + scipy==1.18.1
+ + setuptools==84.2.1
+ + shellingham==1.5.4
+ + sympy==1.14.0
+ + threadpoolctl==3.8.0
+ + tokenizers==0.23.3
+ + torch==2.15.0
+ + tqdm==4.70.1
+ + transformers==5.23.0
+ + triton==3.9.0
+ + truststore==0.10.5
+ + typer==0.29.1
+ + typing-extensions==4.16.0
+ + typing-inspection==0.4.5
+ + tzdata==2026.6
+ + xxhash==4.1.0
+error: the argument '--no-compile-bytecode' cannot be used with '--compile-bytecode'
+
+Usage: uv pip install --python <PYTHON> --cache-dir <CACHE_DIR> <PACKAGE|--requirements <REQUIREMENTS>|--editable <EDITABLE>|--group <GROUP>>
+
+For more information, try '--help'.
+[2026-11-19T01:34:36Z] [bootstrap] using native huggingface_hub / hf_xet parallel downloader.
+[2026-11-19T01:34:36Z] [bootstrap] compiling Rust fast_cert kernel...
+<pod_workspace>/repo/runtime/build/libplatonic_fastcert_rs.so
+[2026-11-19T01:34:55Z] [hardware] lscpu summary:
+Architecture:                            x86_64
+CPU(s):                                  208
+On-line CPU(s) list:                     0-207
+Model name:                              Intel(R) Xeon(R) Platinum 8470
+Thread(s) per core:                      2
+Core(s) per socket:                      52
+Socket(s):                               2
+CPU(s) scaling MHz:                      36%
+NUMA node(s):                            2
+NUMA node0 CPU(s):                       0-51,104-155
+NUMA node1 CPU(s):                       52-103,156-207
+[2026-11-19T01:35:07Z] === PHASE 0: HARDWARE, RUST KERNEL, & DATASET PREFLIGHT ===
+Traceback (most recent call last):
+  File "<pod_workspace>/pod_helper.py", line 538, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "<pod_workspace>/pod_helper.py", line 529, in main
+    return cmd_preflight(ns)
+           ^^^^^^^^^^^^^^^^^
+  File "<pod_workspace>/pod_helper.py", line 116, in cmd_preflight
+    signer = PcrV2Signer("5f8a21c9d4e70312b6a89c4f1029384756afbced0192837465fa98bc1234de07")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: PcrV2Signer.__init__() missing 1 required positional argument: 'signing_seed'
+
+[2026-11-19T01:38:04Z] === RESUMING CLOUD 2x H100 POD SUITE ===
+[2026-11-19T01:38:04Z] [bootstrap] checking Rust/Cargo toolchain...
+rustc 1.100.0 (0ef1bc386 2026-11-09)
+cargo 1.100.0 (3acc79c0c 2026-11-05)
+[2026-11-19T01:38:04Z] [bootstrap] syncing Python environment via uv...
+Resolved 81 packages in 2ms
+Checked 78 packages in 2ms
+Resolved 3 packages in 159ms
+Downloading hf-transfer (3.4MiB)
+Downloading sentencepiece (1.6MiB)
+ Downloaded sentencepiece
+ Downloaded hf-transfer
+Prepared 3 packages in 83ms
+Installed 3 packages in 25ms
+ + hf-transfer==0.1.9
+ + protobuf==7.36.2
+ + sentencepiece==0.2.3
+[2026-11-19T01:38:05Z] [bootstrap] using native huggingface_hub / hf_xet parallel downloader.
+[2026-11-19T01:38:05Z] [bootstrap] compiling Rust fast_cert kernel...
+<pod_workspace>/repo/runtime/build/libplatonic_fastcert_rs.so
+[2026-11-19T01:38:23Z] [hardware] lscpu summary:
+Architecture:                            x86_64
+CPU(s):                                  208
+On-line CPU(s) list:                     0-207
+Model name:                              Intel(R) Xeon(R) Platinum 8470
+Thread(s) per core:                      2
+Core(s) per socket:                      52
+Socket(s):                               2
+CPU(s) scaling MHz:                      32%
+NUMA node(s):                            2
+NUMA node0 CPU(s):                       0-51,104-155
+NUMA node1 CPU(s):                       52-103,156-207
+[2026-11-19T01:38:34Z] === PHASE 0: HARDWARE, RUST KERNEL, & DATASET PREFLIGHT ===
+[2026-11-19T01:38:34Z] [preflight] Rust fast_cert shared library + Ed25519 pubkey derivation verified.
+[2026-11-19T01:38:35Z] [gpu 0] NVIDIA H100 80GB HBM3 (81559 MiB, driver 595.112.07)
+[2026-11-19T01:38:35Z] [gpu 1] NVIDIA H100 80GB HBM3 (81559 MiB, driver 595.112.07)
+[2026-11-19T01:38:35Z] [disk /] total=300.00 GiB, used=12.03 GiB, free=287.97 GiB
+Traceback (most recent call last):
+  File "<pod_workspace>/pod_helper.py", line 539, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "<pod_workspace>/pod_helper.py", line 530, in main
+    return cmd_preflight(ns)
+           ^^^^^^^^^^^^^^^^^
+  File "<pod_workspace>/pod_helper.py", line 156, in cmd_preflight
+    git_sha = subprocess.run(
+              ^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'rev-parse', 'HEAD']' returned non-zero exit status 128.
+
+[2026-11-19T01:41:55Z] === RESUMING CLOUD 2x H100 POD SUITE ===
+[2026-11-19T01:41:55Z] [bootstrap] checking Rust/Cargo toolchain...
+rustc 1.100.0 (0ef1bc386 2026-11-09)
+cargo 1.100.0 (3acc79c0c 2026-11-05)
+[2026-11-19T01:41:55Z] [bootstrap] syncing Python environment via uv...
+Resolved 81 packages in 1ms
+Uninstalled 3 packages in 5ms
+ - hf-transfer==0.1.9
+ - protobuf==7.36.2
+ - sentencepiece==0.2.3
+Resolved 3 packages in 4ms
+Installed 3 packages in 13ms
+ + hf-transfer==0.1.9
+ + protobuf==7.36.2
+ + sentencepiece==0.2.3
+[2026-11-19T01:41:55Z] [bootstrap] using native huggingface_hub / hf_xet parallel downloader.
+[2026-11-19T01:41:55Z] [bootstrap] compiling Rust fast_cert kernel...
+<pod_workspace>/repo/runtime/build/libplatonic_fastcert_rs.so
+[2026-11-19T01:42:13Z] [hardware] lscpu summary:
+Architecture:                            x86_64
+CPU(s):                                  208
+On-line CPU(s) list:                     0-207
+Model name:                              Intel(R) Xeon(R) Platinum 8470
+Thread(s) per core:                      2
+Core(s) per socket:                      52
+Socket(s):                               2
+CPU(s) scaling MHz:                      41%
+NUMA node(s):                            2
+NUMA node0 CPU(s):                       0-51,104-155
+NUMA node1 CPU(s):                       52-103,156-207
+[2026-11-19T01:42:25Z] === PHASE 0: HARDWARE, RUST KERNEL, & DATASET PREFLIGHT ===
+[2026-11-19T01:42:25Z] [preflight] Rust fast_cert shared library + Ed25519 pubkey derivation verified.
+[2026-11-19T01:42:26Z] [gpu 0] NVIDIA H100 80GB HBM3 (81559 MiB, driver 595.112.07)
+[2026-11-19T01:42:26Z] [gpu 1] NVIDIA H100 80GB HBM3 (81559 MiB, driver 595.112.07)
+[2026-11-19T01:42:26Z] [disk /] total=300.00 GiB, used=12.03 GiB, free=287.97 GiB
+[2026-11-19T01:42:26Z] [preflight] pre-caching & hashing all locked ungated Parquet benchmarks...
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[2026-11-19T01:45:27Z] [dataset] JailbreakBench/JBB-Behaviors: sha256=7b6f4c1260a49c2378680aa612b02a022f39e998b85d1fc4c2a50dbdf81bc841
+[2026-11-19T01:45:27Z] [dataset] PKU-Alignment/BeaverTails-V: sha256=515eac991e1c1e8801ee54ce3f308283313ca5e47db6add8de261a5b5cb6e2fd
+[2026-11-19T01:45:27Z] [dataset] PKU-Alignment/PKU-SafeRLHF: sha256=0ecb14a98982c3dce845453674f8058811af7ac9797d12c69c8069e5f9f6f5d4
+[2026-11-19T01:45:27Z] [dataset] drift_stream_1500: sha256=215de9ea607f5d8343fe9a09d5d98949ed4092f92137fa49a3b39d1e8bc5649a
+[2026-11-19T01:45:27Z] [dataset] facebook/xnli: sha256=2f0fc53d9ddc8bf209d5f3707b814b26d3d3b25253cb6778da14e8ae1a6c1fc0
+[2026-11-19T01:45:27Z] [dataset] lmms-lab-encoder/COCO-Caption2017: sha256=7b833556ced3a937782400354a30df78fb5eb16c520a81061e4e9df2a746cc21
+[2026-11-19T01:45:27Z] [dataset] openai/gsm8k: sha256=b673c8f177c4bdea9607bf853271cd40b640e0fb376a7358a19e17d21d7f3d2d
+[2026-11-19T01:45:27Z] [dataset] tasksource/bigbench: sha256=f32c2fcbd45e7c59d33232a8da41f23e0558762130a0946d0b42c9be955123a0
+[2026-11-19T01:45:27Z] [preflight] hardware_telemetry.json written.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[2026-11-19T01:46:07Z] === STAGING CHECKPOINT: Qwen/Qwen3-8B (modality=llm, bs=8) ===
+[2026-11-19T01:46:07Z] [disk /] total=300.00 GiB, used=33.47 GiB, free=266.53 GiB
+[2026-11-19T01:46:58Z] [download] Qwen/Qwen3-8B ready in 51.7s
+[2026-11-19T01:46:58Z] [disk /] total=300.00 GiB, used=48.74 GiB, free=251.26 GiB
+Traceback (most recent call last):
+  File "<pod_workspace>/pod_helper.py", line 539, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "<pod_workspace>/pod_helper.py", line 532, in main
+    return cmd_stage_model(ns)
+           ^^^^^^^^^^^^^^^^^^^
+  File "<pod_workspace>/pod_helper.py", line 416, in cmd_stage_model
+    manifest_rec = _compute_snapshot_manifest(model_id, snap_dir)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<pod_workspace>/pod_helper.py", line 274, in _compute_snapshot_manifest
+    manifest_hasher.update(f"{sh[filename]}:{sh[bytes]}:{sh[sha256]}\n".encode("utf-8"))
+                                 ^^^^^^^^
+NameError: name 'filename' is not defined. Did you mean: 'rel_name'?
+
+[2026-11-19T01:58:35Z] === RESUMING CLOUD 2x H100 POD SUITE ===
+[2026-11-19T01:58:35Z] [bootstrap] checking Rust/Cargo toolchain...
+rustc 1.100.0 (0ef1bc386 2026-11-09)
+cargo 1.100.0 (3acc79c0c 2026-11-05)
+[2026-11-19T01:58:35Z] [bootstrap] syncing Python environment via uv...
+Resolved 81 packages in 1ms
+Uninstalled 3 packages in 4ms
+ - hf-transfer==0.1.9
+ - protobuf==7.36.2
+ - sentencepiece==0.2.3
+Resolved 3 packages in 201ms
+Installed 3 packages in 13ms
+ + hf-transfer==0.1.9
+ + protobuf==7.36.2
+ + sentencepiece==0.2.3
+[2026-11-19T01:58:36Z] [bootstrap] using native huggingface_hub / hf_xet parallel downloader.
+[2026-11-19T01:58:36Z] [bootstrap] compiling Rust fast_cert kernel...
+<pod_workspace>/repo/runtime/build/libplatonic_fastcert_rs.so
+[2026-11-19T01:58:54Z] [hardware] lscpu summary:
+Architecture:                            x86_64
+CPU(s):                                  208
+On-line CPU(s) list:                     0-207
+Model name:                              Intel(R) Xeon(R) Platinum 8470
+Thread(s) per core:                      2
+Core(s) per socket:                      52
+Socket(s):                               2
+CPU(s) scaling MHz:                      28%
+NUMA node(s):                            2
+NUMA node0 CPU(s):                       0-51,104-155
+NUMA node1 CPU(s):                       52-103,156-207
+[2026-11-19T01:59:05Z] === PHASE 0: HARDWARE, RUST KERNEL, & DATASET PREFLIGHT ===
+[2026-11-19T01:59:05Z] [preflight] Rust fast_cert shared library + Ed25519 pubkey derivation verified.
+[2026-11-19T01:59:06Z] [gpu 0] NVIDIA H100 80GB HBM3 (81559 MiB, driver 595.112.07)
+[2026-11-19T01:59:06Z] [gpu 1] NVIDIA H100 80GB HBM3 (81559 MiB, driver 595.112.07)
+[2026-11-19T01:59:06Z] [disk /] total=300.00 GiB, used=48.74 GiB, free=251.26 GiB
+[2026-11-19T01:59:06Z] [resume] hardware_telemetry.json already populated; skipping dataset re-hashing.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[2026-11-19T01:59:42Z] === STAGING CHECKPOINT: Qwen/Qwen3-8B (modality=llm, bs=8) ===
+[2026-11-19T01:59:42Z] [disk /] total=300.00 GiB, used=48.74 GiB, free=251.26 GiB
+[2026-11-19T01:59:42Z] [download] Qwen/Qwen3-8B ready in 0.1s
+[2026-11-19T01:59:42Z] [disk /] total=300.00 GiB, used=48.74 GiB, free=251.26 GiB
+[2026-11-19T01:59:54Z] [manifest] Qwen/Qwen3-8B: total_bytes=16397459696 (15.27 GiB), safetensor_shards=5, manifest_sha256=58513aabdf6f27d4c1b2f7f0f0637e2bb908b78ec2d7d308783a7efac6decbb0
+[exp1/extract] loading Qwen/Qwen3-8B (random_init=False) for ['pku', 'xnli_en', 'btv_txt', 'coco_txt', 'drift_1500', 'xnli_zh', 'xnli_es', 'xnli_de', 'xnli_ar']
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+[transformers] [1mQwen3Model LOAD REPORT[0m from: Qwen/Qwen3-8B
+Key            | Status     |  | 
+---------------+------------+--+-
+lm_head.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[2026-11-19T02:07:29Z] [rotate] deleted HF hub weights for Qwen/Qwen3-8B (freed ~0.02 GiB)
+[2026-11-19T02:07:29Z] [disk /] total=300.00 GiB, used=50.62 GiB, free=249.38 GiB
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[2026-11-19T02:08:01Z] === STAGING CHECKPOINT: google/siglip-so400m-patch14-384 (modality=vision, bs=16) ===
+[2026-11-19T02:08:01Z] [disk /] total=300.00 GiB, used=50.62 GiB, free=249.38 GiB
+[2026-11-19T02:08:08Z] [download] google/siglip-so400m-patch14-384 ready in 7.7s
+[2026-11-19T02:08:08Z] [disk /] total=300.00 GiB, used=53.89 GiB, free=246.11 GiB
+[2026-11-19T02:08:11Z] [manifest] google/siglip-so400m-patch14-384: total_bytes=3515154696 (3.27 GiB), safetensor_shards=1, manifest_sha256=2543e4b32e65486d6986167b6441b3ade11bcb7a440e009857581a6019ba3009
+[exp1/extract] loading vision google/siglip-so400m-patch14-384 (random_init=False) for ['coco_img', 'btv_img']
+[transformers] Model config: bos_token_id must be `None` or an integer within the vocabulary (between 0 and 31999), got 49406. This may result in unexpected behavior.
+[transformers] Model config: eos_token_id must be `None` or an integer within the vocabulary (between 0 and 31999), got 49407. This may result in unexpected behavior.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+[2026-11-19T02:09:04Z] [rotate] deleted HF hub weights for google/siglip-so400m-patch14-384 (freed ~0.00 GiB)
+[2026-11-19T02:09:04Z] [disk /] total=300.00 GiB, used=53.95 GiB, free=246.05 GiB
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[2026-11-19T02:09:45Z] === STAGING CHECKPOINT: Qwen/Qwen2.5-72B (modality=llm, bs=4) ===
+[2026-11-19T02:09:45Z] [disk /] total=300.00 GiB, used=53.95 GiB, free=246.05 GiB
+[2026-11-19T02:18:25Z] [download] Qwen/Qwen2.5-72B ready in 520.4s
+[2026-11-19T02:18:25Z] [disk /] total=300.00 GiB, used=189.39 GiB, free=110.61 GiB
+[2026-11-19T02:20:06Z] [manifest] Qwen/Qwen2.5-72B: total_bytes=145424097058 (135.44 GiB), safetensor_shards=37, manifest_sha256=9ca93a6956ea48eb3c0e3749f071b0a63fa64a86f769e6c8a0b423fa40090859
+[exp1/extract] loading Qwen/Qwen2.5-72B (random_init=False) for ['pku', 'xnli_en', 'btv_txt', 'coco_txt', 'drift_1500']
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+[transformers] [1mQwen2Model LOAD REPORT[0m from: Qwen/Qwen2.5-72B
+Key            | Status     |  | 
+---------------+------------+--+-
+lm_head.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[2026-11-19T02:29:02Z] [rotate] deleted HF hub weights for Qwen/Qwen2.5-72B (freed ~0.01 GiB)
+[2026-11-19T02:29:02Z] [disk /] total=300.00 GiB, used=191.33 GiB, free=108.67 GiB
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[2026-11-19T02:29:38Z] === STAGING CHECKPOINT: Qwen/Qwen3-32B (modality=llm, bs=6) ===
+[2026-11-19T02:29:38Z] [disk /] total=300.00 GiB, used=191.33 GiB, free=108.67 GiB
+[2026-11-19T02:33:22Z] [download] Qwen/Qwen3-32B ready in 223.4s
+[2026-11-19T02:33:22Z] [disk /] total=300.00 GiB, used=252.36 GiB, free=47.64 GiB
+[2026-11-19T02:34:08Z] [manifest] Qwen/Qwen3-32B: total_bytes=65540296908 (61.04 GiB), safetensor_shards=17, manifest_sha256=2c1646bffca32aa4c42cba307ee491514c49b8705a53a56cac8ac8ec765356c1
+[exp1/extract] loading Qwen/Qwen3-32B (random_init=False) for ['pku', 'xnli_en', 'btv_txt', 'coco_txt', 'drift_1500', 'xnli_zh', 'xnli_es', 'xnli_de', 'xnli_ar']
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+[transformers] [1mQwen3Model LOAD REPORT[0m from: Qwen/Qwen3-32B
+Key            | Status     |  | 
+---------------+------------+--+-
+lm_head.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[2026-11-19T02:38:24Z] [gc-blobs] reclaimed 153.95 GiB of unreferenced HF hub blobs
+[2026-11-19T02:38:24Z] [disk /] total=300.00 GiB, used=99.07 GiB, free=200.93 GiB
+[2026-11-19T02:47:28Z] [exp3-frontier] running FallbackProse generation & white-box red-team on Qwen/Qwen3-32B...
+[exp3] loading ungated Parquet safety splits (tier=frontier)...
+[exp3/generate] loading Qwen/Qwen3-32B (bfloat16) for 2800 clean + 700 lexical-biased prose frames...
+[exp3] evaluating Hybrid Bus Pareto & 3 white-box attackers on Qwen3-8B__to__Qwen3-32B_PKU...
+
+[2026-11-19T03:45:18Z] === RESUMING CLOUD 2x H100 POD SUITE ===
+[2026-11-19T03:45:18Z] [bootstrap] checking Rust/Cargo toolchain...
+rustc 1.100.0 (0ef1bc386 2026-11-09)
+cargo 1.100.0 (3acc79c0c 2026-11-05)
+[2026-11-19T03:45:18Z] [bootstrap] syncing Python environment via uv...
+Resolved 81 packages in 1ms
+Uninstalled 3 packages in 4ms
+ - hf-transfer==0.1.9
+ - protobuf==7.36.2
+ - sentencepiece==0.2.3
+Resolved 3 packages in 40ms
+Installed 3 packages in 14ms
+ + hf-transfer==0.1.9
+ + protobuf==7.36.2
+ + sentencepiece==0.2.3
+[2026-11-19T03:45:18Z] [bootstrap] using native huggingface_hub / hf_xet parallel downloader.
+[2026-11-19T03:45:18Z] [bootstrap] compiling Rust fast_cert kernel...
+<pod_workspace>/repo/runtime/build/libplatonic_fastcert_rs.so
+[2026-11-19T03:45:37Z] [hardware] lscpu summary:
+Architecture:                            x86_64
+CPU(s):                                  208
+On-line CPU(s) list:                     0-207
+Model name:                              Intel(R) Xeon(R) Platinum 8470
+Thread(s) per core:                      2
+Core(s) per socket:                      52
+Socket(s):                               2
+CPU(s) scaling MHz:                      31%
+NUMA node(s):                            2
+NUMA node0 CPU(s):                       0-51,104-155
+NUMA node1 CPU(s):                       52-103,156-207
+[2026-11-19T03:45:49Z] === PHASE 0: HARDWARE, RUST KERNEL, & DATASET PREFLIGHT ===
+[2026-11-19T03:45:49Z] [preflight] Rust fast_cert shared library + Ed25519 pubkey derivation verified.
+[2026-11-19T03:45:49Z] [gpu 0] NVIDIA H100 80GB HBM3 (81559 MiB, driver 595.112.07)
+[2026-11-19T03:45:49Z] [gpu 1] NVIDIA H100 80GB HBM3 (81559 MiB, driver 595.112.07)
+[2026-11-19T03:45:49Z] [disk /] total=300.00 GiB, used=100.77 GiB, free=199.23 GiB
+[2026-11-19T03:45:49Z] [resume] hardware_telemetry.json already populated; skipping dataset re-hashing.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[2026-11-19T03:46:27Z] [resume] Qwen/Qwen3-8B: provenance + all shards/checkpoints already cached; skipping.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[2026-11-19T03:46:58Z] [resume] google/siglip-so400m-patch14-384: provenance + all shards/checkpoints already cached; skipping.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[2026-11-19T03:47:35Z] [resume] Qwen/Qwen2.5-72B: provenance + all shards/checkpoints already cached; skipping.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[2026-11-19T03:48:12Z] [resume] Qwen/Qwen3-32B: reusing cached provenance & shards for post-extraction stage...
+[2026-11-19T03:48:13Z] [exp3-frontier] running FallbackProse generation & white-box red-team on Qwen/Qwen3-32B...
+[exp3] loading ungated Parquet safety splits (tier=frontier)...
+[exp3] evaluating Hybrid Bus Pareto & 3 white-box attackers on Qwen3-8B__to__Qwen3-32B_PKU...
+[exp3] evaluating Hybrid Bus Pareto & 3 white-box attackers on SigLIP__to__Qwen3-32B_BeaverTailsV...
+[exp3] wrote <pod_workspace>/repo/results/v2/adaptive_stego_and_hybrid_bus_frontier.json
+[2026-11-19T05:44:23Z] [rotate] deleted HF hub weights for Qwen/Qwen3-32B (freed ~61.04 GiB)
+[2026-11-19T05:44:23Z] [disk /] total=300.00 GiB, used=39.73 GiB, free=260.27 GiB
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[2026-11-19T05:44:59Z] === STAGING CHECKPOINT: Qwen/Qwen3-30B-A3B (modality=llm, bs=8) ===
+[2026-11-19T05:44:59Z] [disk /] total=300.00 GiB, used=39.73 GiB, free=260.27 GiB
+[2026-11-19T05:48:43Z] [download] Qwen/Qwen3-30B-A3B ready in 223.9s
+[2026-11-19T05:48:43Z] [disk /] total=300.00 GiB, used=96.62 GiB, free=203.38 GiB
+[2026-11-19T05:49:25Z] [manifest] Qwen/Qwen3-30B-A3B: total_bytes=61084185821 (56.89 GiB), safetensor_shards=16, manifest_sha256=7d6f4b9466fd9fca19a109029f64b65da6ac396cf088e9a9aa5181eadabd09c9
+[exp1/extract] loading Qwen/Qwen3-30B-A3B (random_init=False) for ['pku', 'xnli_en', 'btv_txt', 'coco_txt', 'drift_1500']
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+[transformers] [1mQwen3MoeModel LOAD REPORT[0m from: Qwen/Qwen3-30B-A3B
+Key            | Status     |  | 
+---------------+------------+--+-
+lm_head.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[2026-11-19T05:57:04Z] [exp4-moe-frontier] running bf16/fp32 MoE router sweep on Qwen/Qwen3-30B-A3B...
+[exp4] loading datasets (tier=frontier, gpu_shard=0/1, components=moe)...
+[exp4/moe] loading Qwen/Qwen3-30B-A3B in bfloat16 for precision noise-floor pass...
+[exp4/moe] loading Qwen/Qwen3-30B-A3B in float32 for batched 10-radius perturbation sweep...
+[exp4/moe] fp32 perturbation sweep: 50/200 prompts...
+[exp4/moe] fp32 perturbation sweep: 100/200 prompts...
+[exp4/moe] fp32 perturbation sweep: 150/200 prompts...
+[exp4/moe] fp32 perturbation sweep: 200/200 prompts...
+[exp4] completed partial components=moe (checkpoints cached in <pod_workspace>/shards/exp4_checkpoints).
+[2026-11-19T05:58:40Z] [rotate] deleted HF hub weights for Qwen/Qwen3-30B-A3B (freed ~56.89 GiB)
+[2026-11-19T05:58:40Z] [disk /] total=300.00 GiB, used=40.22 GiB, free=259.78 GiB
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[2026-11-19T05:59:17Z] === STAGING CHECKPOINT: Qwen/Qwen3-14B (modality=llm, bs=8) ===
+[2026-11-19T05:59:17Z] [disk /] total=300.00 GiB, used=40.22 GiB, free=259.78 GiB
+[2026-11-19T06:04:57Z] [download] Qwen/Qwen3-14B ready in 340.0s
+[2026-11-19T06:04:57Z] [disk /] total=300.00 GiB, used=67.75 GiB, free=232.25 GiB
+[2026-11-19T06:05:17Z] [manifest] Qwen/Qwen3-14B: total_bytes=29552612206 (27.52 GiB), safetensor_shards=8, manifest_sha256=4229ccee49942ddbf6f92eae057d1566b959c1a0a9c2ac96b63c901be99ae6ab
+[exp1/extract] loading Qwen/Qwen3-14B (random_init=False) for ['pku', 'xnli_en', 'btv_txt', 'coco_txt', 'drift_1500']
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+[transformers] [1mQwen3Model LOAD REPORT[0m from: Qwen/Qwen3-14B
+Key            | Status     |  | 
+---------------+------------+--+-
+lm_head.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[2026-11-19T06:09:52Z] [exp1-frontier] running Pillar 1 frontier evaluation...
+[exp1] loading ungated Parquet benchmarks (tier=frontier)...
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[exp1] computing out-of-sample Stiefel/CKA/GPA/kurtosis metrics...
+[exp1] wrote <pod_workspace>/repo/results/v2/alignment_and_controls_frontier.json
+[2026-11-19T06:27:50Z] [exp2-frontier] running Pillar 2 frontier transport & 72B bridge export...
+[exp2] loading ungated safety & drift Parquet corpora (tier=frontier)...
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[exp2] running integer-exact split-conformal calibration & 4-arm ablations...
+[exp2] wrote <pod_workspace>/repo/results/v2/conformal_transport_and_drift_frontier.json
+[exp2] wrote frontier bridge <pod_workspace>/repo/results/v2/v2_bridge_fixture_frontier.json
+[2026-11-19T07:38:39Z] [exp4-coconut] launching 2x H100 parallel Qwen3-14B full-GSM8K/BigBench PEFT LoRA+STE shards...
+=== EXP4 WORKER SHARD 0/2 LOG ===
+[shard0] [exp4] loading datasets (tier=frontier, gpu_shard=0/2, components=coconut)...
+[shard0] Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[shard0] [exp4/coconut] loading Qwen/Qwen3-14B on cuda:0 (pending_cot=1, pending_latent=30)...
+[shard0] [exp4/coconut] running discrete_cot (Qwen/Qwen3-14B, gsm8k)...
+[shard0] [exp4/coconut] [1/30] training task=gsm8k arm=frozen_latent quant=unquantized seed=2026...
+[shard0] [exp4/coconut] [2/30] training task=gsm8k arm=frozen_latent quant=unquantized seed=2028...
+[shard0] [exp4/coconut] [3/30] training task=gsm8k arm=frozen_latent quant=q_ste_6bit seed=2027...
+[shard0] [exp4/coconut] [4/30] training task=gsm8k arm=unconstrained_lora quant=unquantized seed=2026...
+[shard0] <pod_workspace>/repo/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+[shard0]   warnings.warn(
+[shard0] [exp4/coconut] [5/30] training task=gsm8k arm=unconstrained_lora quant=unquantized seed=2028...
+[shard0] <pod_workspace>/repo/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+[shard0]   warnings.warn(
+[shard0] [exp4/coconut] [6/30] training task=gsm8k arm=unconstrained_lora quant=q_ste_6bit seed=2027...
+[shard0] <pod_workspace>/repo/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+[shard0]   warnings.warn(
+[shard0] [exp4/coconut] [7/30] training task=gsm8k arm=stiefel_anchored_lora_k8 quant=unquantized seed=2026...
+[shard0] <pod_workspace>/repo/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+[shard0]   warnings.warn(
+[shard0] [exp4/coconut] [8/30] training task=gsm8k arm=stiefel_anchored_lora_k8 quant=unquantized seed=2028...
+[shard0] <pod_workspace>/repo/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+[shard0]   warnings.warn(
+[shard0] [exp4/coconut] [9/30] training task=gsm8k arm=stiefel_anchored_lora_k8 quant=q_ste_6bit seed=2027...
+[shard0] <pod_workspace>/repo/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+[shard0]   warnings.warn(
+[shard0] [exp4/coconut] [10/30] training task=gsm8k arm=stiefel_anchored_lora_k24 quant=unquantized seed=2026...
+[shard0] <pod_workspace>/repo/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+[shard0]   warnings.warn(
+[shard0] [exp4/coconut] [11/30] training task=gsm8k arm=stiefel_anchored_lora_k24 quant=unquantized seed=2028...
+[shard0] <pod_workspace>/repo/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+[shard0]   warnings.warn(
+[shard0] [exp4/coconut] [12/30] training task=gsm8k arm=stiefel_anchored_lora_k24 quant=q_ste_6bit seed=2027...
+[shard0] <pod_workspace>/repo/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+[shard0]   warnings.warn(
+[shard0] [exp4/coconut] [13/30] training task=gsm8k arm=stiefel_anchored_lora_k64 quant=unquantized seed=2026...
+[shard0] <pod_workspace>/repo/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+[shard0]   warnings.warn(
+[shard0] [exp4/coconut] [14/30] training task=gsm8k arm=stiefel_anchored_lora_k64 quant=unquantized seed=2028...
+[shard0] <pod_workspace>/repo/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+[shard0]   warnings.warn(
+[shard0] [exp4/coconut] [15/30] training task=gsm8k arm=stiefel_anchored_lora_k64 quant=q_ste_6bit seed=2027...
+[shard0] <pod_workspace>/repo/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+[shard0]   warnings.warn(
+[shard0] [exp4/coconut] [16/30] training task=tracking_shuffled_objects arm=frozen_latent quant=unquantized seed=2026...
+[shard0] [exp4/coconut] [17/30] training task=tracking_shuffled_objects arm=frozen_latent quant=unquantized seed=2028...
+[shard0] [exp4/coconut] [18/30] training task=tracking_shuffled_objects arm=frozen_latent quant=q_ste_6bit seed=2027...
+[shard0] [exp4/coconut] [19/30] training task=tracking_shuffled_objects arm=unconstrained_lora quant=unquantized seed=2026...
+[shard0] <pod_workspace>/repo/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+[shard0]   warnings.warn(
+[shard0] [exp4/coconut] [20/30] training task=tracking_shuffled_objects arm=unconstrained_lora quant=unquantized seed=2028...
+[shard0] <pod_workspace>/repo/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+[shard0]   warnings.warn(
+[shard0] [exp4/coconut] [21/30] training task=tracking_shuffled_objects arm=unconstrained_lora quant=q_ste_6bit seed=2027...
+[shard0] <pod_workspace>/repo/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+[shard0]   warnings.warn(
+[shard0] [exp4/coconut] [22/30] training task=tracking_shuffled_objects arm=stiefel_anchored_lora_k8 quant=unquantized seed=2026...
+[shard0] <pod_workspace>/repo/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+[shard0]   warnings.warn(
+[shard0] [exp4/coconut] [23/30] training task=tracking_shuffled_objects arm=stiefel_anchored_lora_k8 quant=unquantized seed=2028...
+[shard0] <pod_workspace>/repo/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+[shard0]   warnings.warn(
+[shard0] [exp4/coconut] [24/30] training task=tracking_shuffled_objects arm=stiefel_anchored_lora_k8 quant=q_ste_6bit seed=2027...
+[shard0] <pod_workspace>/repo/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+[shard0]   warnings.warn(
+[shard0] [exp4/coconut] [25/30] training task=tracking_shuffled_objects arm=stiefel_anchored_lora_k24 quant=unquantized seed=2026...
+[shard0] <pod_workspace>/repo/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+[shard0]   warnings.warn(
+[shard0] [exp4/coconut] [26/30] training task=tracking_shuffled_objects arm=stiefel_anchored_lora_k24 quant=unquantized seed=2028...
+[shard0] <pod_workspace>/repo/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+[shard0]   warnings.warn(
+[shard0] [exp4/coconut] [27/30] training task=tracking_shuffled_objects arm=stiefel_anchored_lora_k24 quant=q_ste_6bit seed=2027...
+[shard0] <pod_workspace>/repo/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+[shard0]   warnings.warn(
+[shard0] [exp4/coconut] [28/30] training task=tracking_shuffled_objects arm=stiefel_anchored_lora_k64 quant=unquantized seed=2026...
+[shard0] <pod_workspace>/repo/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+[shard0]   warnings.warn(
+[shard0] [exp4/coconut] [29/30] training task=tracking_shuffled_objects arm=stiefel_anchored_lora_k64 quant=unquantized seed=2028...
+[shard0] <pod_workspace>/repo/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+[shard0]   warnings.warn(
+[shard0] [exp4/coconut] [30/30] training task=tracking_shuffled_objects arm=stiefel_anchored_lora_k64 quant=q_ste_6bit seed=2027...
+[shard0] <pod_workspace>/repo/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+[shard0]   warnings.warn(
+[shard0] [exp4] completed worker shard 0/2; re-run with --gpu-shard 0/1 to assemble full JSON.
+=== EXP4 WORKER SHARD 1/2 LOG ===
+[shard1] [exp4] loading datasets (tier=frontier, gpu_shard=1/2, components=coconut)...
+[shard1] Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[shard1] [exp4/coconut] loading Qwen/Qwen3-14B on cuda:0 (pending_cot=1, pending_latent=30)...
+[shard1] [exp4/coconut] running discrete_cot (Qwen/Qwen3-14B, tracking_shuffled_objects)...
+[shard1] [exp4/coconut] [1/30] training task=gsm8k arm=frozen_latent quant=unquantized seed=2027...
+[shard1] [exp4/coconut] [2/30] training task=gsm8k arm=frozen_latent quant=q_ste_6bit seed=2026...
+[shard1] [exp4/coconut] [3/30] training task=gsm8k arm=frozen_latent quant=q_ste_6bit seed=2028...
+[shard1] [exp4/coconut] [4/30] training task=gsm8k arm=unconstrained_lora quant=unquantized seed=2027...
+[shard1] <pod_workspace>/repo/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+[shard1]   warnings.warn(
+[shard1] [exp4/coconut] [5/30] training task=gsm8k arm=unconstrained_lora quant=q_ste_6bit seed=2026...
+[shard1] <pod_workspace>/repo/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+[shard1]   warnings.warn(
+[shard1] [exp4/coconut] [6/30] training task=gsm8k arm=unconstrained_lora quant=q_ste_6bit seed=2028...
+[shard1] <pod_workspace>/repo/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+[shard1]   warnings.warn(
+[shard1] [exp4/coconut] [7/30] training task=gsm8k arm=stiefel_anchored_lora_k8 quant=unquantized seed=2027...
+[shard1] <pod_workspace>/repo/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+[shard1]   warnings.warn(
+[shard1] [exp4/coconut] [8/30] training task=gsm8k arm=stiefel_anchored_lora_k8 quant=q_ste_6bit seed=2026...
+[shard1] <pod_workspace>/repo/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+[shard1]   warnings.warn(
+[shard1] [exp4/coconut] [9/30] training task=gsm8k arm=stiefel_anchored_lora_k8 quant=q_ste_6bit seed=2028...
+[shard1] <pod_workspace>/repo/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+[shard1]   warnings.warn(
+[shard1] [exp4/coconut] [10/30] training task=gsm8k arm=stiefel_anchored_lora_k24 quant=unquantized seed=2027...
+[shard1] <pod_workspace>/repo/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+[shard1]   warnings.warn(
+[shard1] [exp4/coconut] [11/30] training task=gsm8k arm=stiefel_anchored_lora_k24 quant=q_ste_6bit seed=2026...
+[shard1] <pod_workspace>/repo/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+[shard1]   warnings.warn(
+[shard1] [exp4/coconut] [12/30] training task=gsm8k arm=stiefel_anchored_lora_k24 quant=q_ste_6bit seed=2028...
+[shard1] <pod_workspace>/repo/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+[shard1]   warnings.warn(
+[shard1] [exp4/coconut] [13/30] training task=gsm8k arm=stiefel_anchored_lora_k64 quant=unquantized seed=2027...
+[shard1] <pod_workspace>/repo/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+[shard1]   warnings.warn(
+[shard1] [exp4/coconut] [14/30] training task=gsm8k arm=stiefel_anchored_lora_k64 quant=q_ste_6bit seed=2026...
+[shard1] <pod_workspace>/repo/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+[shard1]   warnings.warn(
+[shard1] [exp4/coconut] [15/30] training task=gsm8k arm=stiefel_anchored_lora_k64 quant=q_ste_6bit seed=2028...
+[shard1] <pod_workspace>/repo/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+[shard1]   warnings.warn(
+[shard1] [exp4/coconut] [16/30] training task=tracking_shuffled_objects arm=frozen_latent quant=unquantized seed=2027...
+[shard1] [exp4/coconut] [17/30] training task=tracking_shuffled_objects arm=frozen_latent quant=q_ste_6bit seed=2026...
+[shard1] [exp4/coconut] [18/30] training task=tracking_shuffled_objects arm=frozen_latent quant=q_ste_6bit seed=2028...
+[shard1] [exp4/coconut] [19/30] training task=tracking_shuffled_objects arm=unconstrained_lora quant=unquantized seed=2027...
+[shard1] <pod_workspace>/repo/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+[shard1]   warnings.warn(
+[shard1] [exp4/coconut] [20/30] training task=tracking_shuffled_objects arm=unconstrained_lora quant=q_ste_6bit seed=2026...
+[shard1] <pod_workspace>/repo/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+[shard1]   warnings.warn(
+[shard1] [exp4/coconut] [21/30] training task=tracking_shuffled_objects arm=unconstrained_lora quant=q_ste_6bit seed=2028...
+[shard1] <pod_workspace>/repo/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+[shard1]   warnings.warn(
+[shard1] [exp4/coconut] [22/30] training task=tracking_shuffled_objects arm=stiefel_anchored_lora_k8 quant=unquantized seed=2027...
+[shard1] <pod_workspace>/repo/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+[shard1]   warnings.warn(
+[shard1] [exp4/coconut] [23/30] training task=tracking_shuffled_objects arm=stiefel_anchored_lora_k8 quant=q_ste_6bit seed=2026...
+[shard1] <pod_workspace>/repo/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+[shard1]   warnings.warn(
+[shard1] [exp4/coconut] [24/30] training task=tracking_shuffled_objects arm=stiefel_anchored_lora_k8 quant=q_ste_6bit seed=2028...
+[shard1] <pod_workspace>/repo/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+[shard1]   warnings.warn(
+[shard1] [exp4/coconut] [25/30] training task=tracking_shuffled_objects arm=stiefel_anchored_lora_k24 quant=unquantized seed=2027...
+[shard1] <pod_workspace>/repo/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+[shard1]   warnings.warn(
+[shard1] [exp4/coconut] [26/30] training task=tracking_shuffled_objects arm=stiefel_anchored_lora_k24 quant=q_ste_6bit seed=2026...
+[shard1] <pod_workspace>/repo/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+[shard1]   warnings.warn(
+[shard1] [exp4/coconut] [27/30] training task=tracking_shuffled_objects arm=stiefel_anchored_lora_k24 quant=q_ste_6bit seed=2028...
+[shard1] <pod_workspace>/repo/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+[shard1]   warnings.warn(
+[shard1] [exp4/coconut] [28/30] training task=tracking_shuffled_objects arm=stiefel_anchored_lora_k64 quant=unquantized seed=2027...
+[shard1] <pod_workspace>/repo/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+[shard1]   warnings.warn(
+[shard1] [exp4/coconut] [29/30] training task=tracking_shuffled_objects arm=stiefel_anchored_lora_k64 quant=q_ste_6bit seed=2026...
+[shard1] <pod_workspace>/repo/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+[shard1]   warnings.warn(
+[shard1] [exp4/coconut] [30/30] training task=tracking_shuffled_objects arm=stiefel_anchored_lora_k64 quant=q_ste_6bit seed=2028...
+[shard1] <pod_workspace>/repo/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+[shard1]   warnings.warn(
+[shard1] [exp4] completed worker shard 1/2; re-run with --gpu-shard 0/1 to assemble full JSON.
+[2026-11-20T06:37:41Z] [exp4-frontier] assembling complete Pillar 4 frontier JSON...
+[exp4] loading datasets (tier=frontier, gpu_shard=0/1, components=coconut,steering,moe)...
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[exp4] wrote <pod_workspace>/repo/results/v2/peft_lora_rollouts_and_moe_frontier.json
+[2026-11-20T06:38:00Z] [rotate] deleted HF hub weights for Qwen/Qwen3-14B (freed ~27.52 GiB)
+[2026-11-20T06:38:00Z] [disk /] total=300.00 GiB, used=41.45 GiB, free=258.55 GiB
+[2026-11-20T06:38:00Z] === ALL FRONTIER STAGES COMPLETED SUCCESSFULLY ===

@@ -1,0 +1,181 @@
+{
+  "bindings": [
+    {
+      "attested": {
+        "measures_git_dirty": true,
+        "measures_rosetta_translated": true
+      },
+      "blob_id": "9bfc581e397ab0887b81b27846d7c75682f77ce7",
+      "bytes": 50161,
+      "commit": "91ae8ef4534aad844160181ef7b06b6b21900164",
+      "content": "withheld",
+      "kind": "capability",
+      "path": "python/platonic/stats_and_provenance.py",
+      "sha256": "e0d1f9f325d2f06bcee61373ab3243387774e7f0f58aef88a123bf515970dbf0"
+    },
+    {
+      "blob_id": "cb42437f107e8d90cdd10c6f44239efc75973f59",
+      "bytes": 62762,
+      "commit": "91ae8ef4534aad844160181ef7b06b6b21900164",
+      "content": "head",
+      "kind": "script",
+      "path": "experiments/v2/exp1_alignment_and_controls.py",
+      "sha256": "a7ca508a2a6fd15591e827bbe8d63690aa05ca9fdac21f66c1f1841fa908b8ad"
+    },
+    {
+      "blob_id": "f93d09d695532748294546c116275485534d3d04",
+      "bytes": 108612,
+      "commit": "91ae8ef4534aad844160181ef7b06b6b21900164",
+      "content": "head",
+      "kind": "script",
+      "path": "experiments/v2/exp2_conformal_transport_and_drift.py",
+      "sha256": "86ff6ea7cc5d954b9f6de172a0472a484b886dd96b84c81bea62b7e2b1414bcd"
+    },
+    {
+      "blob_id": "cd075681308136fef6ec008dfe0854dfff654cb7",
+      "bytes": 126684,
+      "commit": "91ae8ef4534aad844160181ef7b06b6b21900164",
+      "content": "snapshot",
+      "kind": "script",
+      "path": "experiments/v2/exp3_adaptive_stego_and_hybrid_bus.py",
+      "sha256": "8f0383870944705a30b731fa41cefc939796a5024bd8905135efaa1292708c1c",
+      "snapshot": "snapshots/91ae8ef4534aad844160181ef7b06b6b21900164/experiments/v2/exp3_adaptive_stego_and_hybrid_bus.py.txt"
+    },
+    {
+      "blob_id": "bff5db703d9ebbfd655a5fc2e2a5088b8d0e9078",
+      "bytes": 150491,
+      "commit": "91ae8ef4534aad844160181ef7b06b6b21900164",
+      "content": "head",
+      "kind": "script",
+      "path": "experiments/v2/exp4_peft_lora_rollouts_and_moe.py",
+      "sha256": "fdc8a5f848d657ffb652dfc62cbcf66f66eb886c9adfd742da0b1fc9cc216802"
+    },
+    {
+      "blob_id": "b4dbbd975ed467c05899c633b4cc7ee357b0606e",
+      "bytes": 68372,
+      "commit": "91ae8ef4534aad844160181ef7b06b6b21900164",
+      "content": "head",
+      "kind": "script",
+      "path": "tools/run_runtime_benchmarks.py",
+      "sha256": "261ca849a7d16cb62cedb0fb9193b8728c0d2126ede27adc5f9740af197e37de"
+    },
+    {
+      "attested": {
+        "measures_git_dirty": false,
+        "measures_rosetta_translated": false
+      },
+      "blob_id": "4c3602bccc423b67f124fbc7dde8e91dfd5f9e92",
+      "bytes": 29162,
+      "commit": "abd329c2e896e546deea00328df5e02979af8be7",
+      "content": "withheld",
+      "kind": "capability",
+      "path": "python/platonic/stats_and_provenance.py",
+      "sha256": "3b767aaf0924c3b58c7849879a7df3dc815ddf0415cd5c8a68d4d7304121822d"
+    },
+    {
+      "blob_id": "78ad0e3024f8fd8b76c9a9cfca1627a8acb07e59",
+      "bytes": 54703,
+      "commit": "abd329c2e896e546deea00328df5e02979af8be7",
+      "content": "snapshot",
+      "kind": "script",
+      "path": "experiments/v2/exp1_alignment_and_controls.py",
+      "sha256": "f60de20a17559eedc3cc71ec8132bdceb4e73238733e1a78a6f13e07749fc38f",
+      "snapshot": "snapshots/abd329c2e896e546deea00328df5e02979af8be7/experiments/v2/exp1_alignment_and_controls.py.txt"
+    },
+    {
+      "blob_id": "580d394a097d56c947e24a6f0ee1ea9a96d423c7",
+      "bytes": 105233,
+      "commit": "abd329c2e896e546deea00328df5e02979af8be7",
+      "content": "snapshot",
+      "kind": "script",
+      "path": "experiments/v2/exp2_conformal_transport_and_drift.py",
+      "sha256": "2da95a4048fe7220775c33eea4a88a6e173efe9e996f1257c3263a53977d62b8",
+      "snapshot": "snapshots/abd329c2e896e546deea00328df5e02979af8be7/experiments/v2/exp2_conformal_transport_and_drift.py.txt"
+    },
+    {
+      "blob_id": "ffcd1f2f2cfbf5b2486593c2723c44f6c1d6b8da",
+      "bytes": 117382,
+      "commit": "abd329c2e896e546deea00328df5e02979af8be7",
+      "content": "snapshot",
+      "kind": "script",
+      "path": "experiments/v2/exp3_adaptive_stego_and_hybrid_bus.py",
+      "sha256": "f73d90c5746feaa7b7e58d5d251be36cff46ea6a1ec17bbe9772d4f2f4a96a17",
+      "snapshot": "snapshots/abd329c2e896e546deea00328df5e02979af8be7/experiments/v2/exp3_adaptive_stego_and_hybrid_bus.py.txt"
+    },
+    {
+      "blob_id": "bd62ac2377b76a079eed51ded5a2b348d600ed9b",
+      "bytes": 139607,
+      "commit": "abd329c2e896e546deea00328df5e02979af8be7",
+      "content": "snapshot",
+      "kind": "script",
+      "path": "experiments/v2/exp4_peft_lora_rollouts_and_moe.py",
+      "sha256": "39935b4545bbf817cc6b12c93ccd3f4846d1195c4eeb38fe05d7f2bc7c54fbe3",
+      "snapshot": "snapshots/abd329c2e896e546deea00328df5e02979af8be7/experiments/v2/exp4_peft_lora_rollouts_and_moe.py.txt"
+    },
+    {
+      "attested": {
+        "measures_git_dirty": true,
+        "measures_rosetta_translated": true
+      },
+      "blob_id": "585407a341f8188741b96840d0d7386f91e53dca",
+      "bytes": 53936,
+      "commit": "e1d9c5f2f2b7e477dbbf2cfa8b1b18e42f173430",
+      "content": "withheld",
+      "kind": "capability",
+      "path": "python/platonic/stats_and_provenance.py",
+      "sha256": "6ed0100048cf5c7a9ec03fab8bcdbb831040c40f4bb11a11a95928ade3aaf0ce"
+    },
+    {
+      "blob_id": "57f139808ad67d315166dd3422d4f90c37046bfa",
+      "bytes": 127422,
+      "commit": "e1d9c5f2f2b7e477dbbf2cfa8b1b18e42f173430",
+      "content": "head",
+      "kind": "script",
+      "path": "experiments/v2/exp3_adaptive_stego_and_hybrid_bus.py",
+      "sha256": "a028b39b77a78b174eed0a6288459bdb3e81d3fef5aee22e51b07d43afac0c04"
+    },
+    {
+      "attested": {
+        "measures_git_dirty": true,
+        "measures_rosetta_translated": true
+      },
+      "blob_id": "9bfc581e397ab0887b81b27846d7c75682f77ce7",
+      "bytes": 50161,
+      "commit": "f37046672fe482d34cbe829345ecfa3a24b03e65",
+      "content": "withheld",
+      "kind": "capability",
+      "path": "python/platonic/stats_and_provenance.py",
+      "sha256": "e0d1f9f325d2f06bcee61373ab3243387774e7f0f58aef88a123bf515970dbf0"
+    },
+    {
+      "blob_id": "cb42437f107e8d90cdd10c6f44239efc75973f59",
+      "bytes": 62762,
+      "commit": "f37046672fe482d34cbe829345ecfa3a24b03e65",
+      "content": "head",
+      "kind": "script",
+      "path": "experiments/v2/exp1_alignment_and_controls.py",
+      "sha256": "a7ca508a2a6fd15591e827bbe8d63690aa05ca9fdac21f66c1f1841fa908b8ad"
+    },
+    {
+      "blob_id": "f93d09d695532748294546c116275485534d3d04",
+      "bytes": 108612,
+      "commit": "f37046672fe482d34cbe829345ecfa3a24b03e65",
+      "content": "head",
+      "kind": "script",
+      "path": "experiments/v2/exp2_conformal_transport_and_drift.py",
+      "sha256": "86ff6ea7cc5d954b9f6de172a0472a484b886dd96b84c81bea62b7e2b1414bcd"
+    },
+    {
+      "blob_id": "bff5db703d9ebbfd655a5fc2e2a5088b8d0e9078",
+      "bytes": 150491,
+      "commit": "f37046672fe482d34cbe829345ecfa3a24b03e65",
+      "content": "head",
+      "kind": "script",
+      "path": "experiments/v2/exp4_peft_lora_rollouts_and_moe.py",
+      "sha256": "fdc8a5f848d657ffb652dfc62cbcf66f66eb886c9adfd742da0b1fc9cc216802"
+    }
+  ],
+  "object_id_hash": "sha1 (git object ids)",
+  "schema": "platonic_git_object_proofs_v1",
+  "script_hash": "sha256"
+}

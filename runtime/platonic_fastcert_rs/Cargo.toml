@@ -1,0 +1,24 @@
+[package]
+name = "platonic_fastcert_rs"
+version = "2.0.0"
+edition = "2021"
+rust-version = "1.89"
+license = "Apache-2.0"
+description = "Research prototype, not independently audited: dependency-free i128 + u256/u512 multi-core 8192-D certificate kernel, RFC 8032 Ed25519 keyring, and streaming PLATPCR1/PLATPCR2 receipt verifier for Platonic Neuralese"
+publish = false
+
+[lib]
+name = "platonic_fastcert_rs"
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "platonic-verify"
+path = "src/bin/platonic_verify.rs"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "unwind"

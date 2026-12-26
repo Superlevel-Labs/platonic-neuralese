@@ -1,0 +1,8 @@
+# Keeps the commit-pinned actions in .github/workflows current through pull requests,
+# so that each upgrade arrives with a CI result.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"

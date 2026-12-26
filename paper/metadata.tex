@@ -1,0 +1,28 @@
+% Title, author metadata, and mechanically pin-verified abstract.
+% \AuthorAffiliation may be empty; the title block then has no line for it.
+
+\newcommand{\PaperTitle}{%
+  Platonic Safe-Latent Firewalls:\\[4pt]
+  {\large Certified Conditional Subspace Transport, Null-Space Elimination, and Empirical Boundaries Across Heterogeneous Models}%
+}
+\newcommand{\AuthorName}{Connor Barnhill}
+\newcommand{\AuthorAffiliation}{Superlevel Labs, Inc.}
+
+\title{\textbf{\PaperTitle}}
+\author{%
+  \AuthorName
+  \if\relax\detokenize\expandafter{\AuthorAffiliation}\relax
+  \else
+    \\[4pt]{\normalsize\AuthorAffiliation}%
+  \fi
+}
+\date{}
+
+\maketitle
+
+\begin{abstract}
+\noindent
+Sending raw hidden states between models exposes null-space side channels and breaks linear safety probes across mismatched architectures. We present \texttt{platonic-neuralese} v2.0, a research prototype for conditional subspace transport, null-space projection, and bounded-lattice runtime checks, evaluated offline (nothing is sent) on 12 dense, sparse-MoE, and vision checkpoints with \Pin{TotalTheorems} Lean~4.34.1 theorems.
+
+First, pitfalls on four datasets: 3 of 20 cross-lingual XNLI pairs peak at Layer 0 (\Pin{Xnli4B8BEnZhL0Cka} vs.\ \Pin{Xnli4B8BEnZhPostEmbCka} post-embedding), untrained weights give high shared-prompt CKA (\Pin{RandInitPkuOLMo24BCka}), and LLM kurtosis peaks early (\Pin{Kurt72BD025} at quarter-depth in 72B vs.\ \Pin{Kurt72BD100} at readout). Second, scored on dataset labels ($\alpha = \Pin{ConformalAlpha}$), the outlier-gated Mahalanobis margin test (best of four ranks) raises Qwen3-8B-to-14B safe recall from \Pin{Trans8B14BIsoRecall} (isotropic) to \Pin{Trans8B14BOgR4Recall} (\Pin{Trans8B14BOgR4Fdr} label FDR) and reaches \Pin{Trans8B72BOgR4Recall} at 72B (\Pin{Trans8B72BOgR4Fdr} FDR), with low recall on SigLIP (\Pin{TransSiglip32BOgR4Recall}) and 2-hop hub routes (\Pin{HubRoute4B8BRecall}, rank 8); \Pin{TransSiglip32BOgR4ProbeUnsafeK} of \Pin{TransSiglip32BOgR4PassK} SigLIP-to-32B passes have an unsafe source probe. Online ACI, at the best of three step sizes, covers \Pin{AciGamma05OverallCov} of one 1,500-step drift stream vs.\ \Pin{AciStaticOverallCov} static. Third, after projection a trained decoder recovers \Pin{Wb4B8BNullProjMi} bits of a one-bit $\kerop(Q^\top)$ payload on 4B-to-8B (\Pin{WbSiglip32BNullProjMi} on SigLIP-to-32B), and a canonical schema carries \Pin{Wb4B8BSchemaMi} bits vs.\ \Pin{Wb4B8BProseMi} for prose, while in-span attacks on the code reach \Pin{Wb8B32BDetPgdQ4Mi} bits (\Pin{Wb4B8BDitherAwareMi} under a keyed dither). Fourth, a tuned CoCoNuT LoRA scores \Pin{Coc14BGsmUncT16Acc} on GSM8K and \Pin{Coc14BTrackUncT16Acc} on object tracking, whose test stories mostly recur in training, vs.\ \Pin{Coc14BGsmCotAcc} and \Pin{Coc14BTrackCotAcc} for untuned discrete CoT, and VJP steering lowers the drift it targets (\Pin{Vjp8BVjpA07Drift} vs.\ \Pin{Vjp8BNaiveA07Drift} naive, \Pin{Vjp8BUnsteeredDrift} unsteered). On in-range fixtures our Rust \texttt{PLATPCR2} verifier agrees with the Lean evaluators (\Pin{Rust8192K64Pcr2MemRtUs}\,$\mu$s per 8,192-D receipt round trip in memory, \Pin{Rust8192K64Pcr2PersistedUs}\,$\mu$s with a state file).
+\end{abstract}
