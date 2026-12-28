@@ -51,7 +51,12 @@ README.md lists the twelve checks and the order to run them in. This file, the t
 - **If Lean is installed, run check 4 first.** Two test files call `tools/gen_metrics.py --check`. With `lake` on the `PATH` it builds the Lean library if it is not built, and that needs the memory named above.
 - **In a container, run as the owner of the checkout.** Git refuses to read a repository that belongs to another user, and the checks that ask git then fail. With Docker: `docker run -u "$(id -u):$(id -g)" ...`.
 
-Four tests need `torch`, which is in the `gpu` dependency group, and are skipped without it.
+17 tests need packages of the `gpu` dependency group, `torch` above all, and are skipped without them. Fourteen of them train or run small models on the CPU, which takes about a minute. This command installs the group and runs the two files that hold these tests:
+
+```bash
+uv run --group dev --group experiments --group gpu python -I -B -m pytest -q -p no:cacheprovider \
+  python/tests/test_exp4_lora_steering_moe_v2.py python/tests/test_exp4b_object_tracking_by_story.py
+```
 
 A few tests time the code. By default they assert only bounds that a slow or busy machine should still meet: a guard of 250 microseconds on the kernel time that the verifier reports (ten times the strict bound), guards on CPU time, bounds on peak memory, and subprocess timeouts that exist only to stop a hung process. The strict wall-clock bounds (25 microseconds, 50 milliseconds, 250 milliseconds) are asserted only when the environment variable `PLATONIC_STRICT_TIMING` is set to something other than `0`. They belong to tests in `python/tests/test_receipt_codec.py` and `python/tests/test_pcr_spec_and_security.py`. Set the variable on an idle machine if you want those bounds checked.
 

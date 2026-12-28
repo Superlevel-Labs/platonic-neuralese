@@ -56,3 +56,11 @@ either; SECURITY.md says what that comparison covered.
 
 Test vectors are from RFC 8032, section 7.1, and from the examples published
 with FIPS 180.
+
+
+3. Sentences of a dataset
+
+The test file python/tests/test_exp4b_object_tracking_by_story.py makes up
+its own stories, but it uses sentences of the task tracking_shuffled_objects
+of BIG-bench (https://github.com/google/BIG-bench), which is published under
+the Apache License, Version 2.0. No item of the dataset is copied.

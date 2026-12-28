@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Count the test items that share their source with a training item.
 
-The experiments draw their splits item by item. Two answers to one question, or two questions
-about one story, are two items and can fall on both sides of a split. This script loads the public
-datasets with the loaders of the experiments, checks that it got the records the results were
-computed on (`dataset_hashes` in `results/v2/`), and prints the counts that
+In experiments 1 to 4 nothing keeps two items from the same source on the same side of a split. Two
+answers to one question, or two questions about one story, are two items and can fall on both sides.
+This script loads the public datasets with the loaders of the experiments, checks that it got the
+records the results were computed on (`dataset_hashes` in `results/v2/`), and prints the counts that
 docs/DATA_AND_MODELS.md and docs/REPORT.md quote.
 It prints counts only, never the text of an item.
 

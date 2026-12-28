@@ -453,8 +453,8 @@ Not checkable from this repository, and not checkable from the original history 
   are records written by the scripts; nothing in the repository replays the runs;
 - that the run happened on the hardware the file names, or on the date it names. Git
   timestamps and the timestamps inside the results files are self-declared;
-- that modules imported by a script were at the same commit. Only the four experiment
-  scripts and the benchmark script are bound by a recorded hash;
+- that modules imported by a script were at the same commit. Only the scripts of
+  experiments 1 to 4 and the benchmark script are bound by a recorded hash;
 - that a commit was ever pushed anywhere, or when;
 - the content of the caches and checkpoints that some runs reused. The results files
   mark such reuse for the local parts (`local_cache_legacy`, `local_provenance_legacy`
@@ -527,8 +527,8 @@ proof files do not cover them, so a reader of the public repository cannot look 
   uncommitted change. The experiment scripts make this check before they compute
   anything, and stop with `ERR_DIRTY_GIT_TREE` if it fails. In a tree without its own
   `.git`, such as a source archive, there is nothing to compare the files with. The
-  experiment scripts run there too, but they record `git_dirty = null` and
-  `git_commit = "unknown"`. `tools/check_report_pins.py` and `tools/check_paper_pins.py`
+  scripts of experiments 1 to 4 run there too, but they record `git_dirty = null` and
+  `git_commit = "unknown"`. The script for object tracking by story does not start there. `tools/check_report_pins.py` and `tools/check_paper_pins.py`
   refuse such a file as a result (`ERR_DIRTY_PROVENANCE_TREE`,
   `ERR_INVALID_PROVENANCE_COMMIT`).
 - `rosetta_translated` is false in the same files, and in the local part file of
@@ -595,7 +595,7 @@ files are not from that run.
 These numbers were read from 64 stored result files, all dated 18 November: 60
 training runs (48 in which the model was tuned with LoRA, and 12 of the frozen arm, in
 which only the bridge was trained), two runs with written chain-of-thought, one steering
-run, and one router test of OLMoE. No run was repeated
+run, and one router test of OLMoE. No run was repeated for the part file
 (`local_fresh_checkpoints_computed = 0`).
 
 The 64 files are older than the first commit of the experiment 4 script. No commit and no
@@ -720,8 +720,8 @@ the complete part files of the rented session.
   `ERR_TAINTED_SHARD_REUSE_UNMARKED`). They also fail if a file is marked as older than
   the recording of these fields and its commit already had them
   (`ERR_UNJUSTIFIED_LEGACY_MARKER`).
-- Files written by another version of the script are reused only with the option
-  `--allow-legacy-cache`.
+- In experiments 1 to 4, files written by another version of the script are reused only
+  with the option `--allow-legacy-cache`.
 
 ### 10.8 Dataset digests
 
@@ -757,34 +757,46 @@ its own entries come from PKU-SafeRLHF only:
 | `runtime_benchmarks.json` | none of the nine; the digest of the settings from which its test vectors are generated (seed, dimensions, batch sizes), `deterministic_stiefel_benchmark_grid_v2`. The vectors themselves are not hashed |
 
 A digest shows a change in the selected records only to someone who compares it with a
-new one. The experiment scripts do not. `tools/count_split_overlap.py` does so for XNLI,
-PKU-SafeRLHF, BeaverTails-V, gsm8k and bigbench: it loads them from the hub and stops if a
+new one. The scripts of experiments 1 to 4 do not. The script for object tracking by story
+does so for PKU-SafeRLHF and bigbench, and `tools/count_split_overlap.py` for XNLI,
+PKU-SafeRLHF, BeaverTails-V, gsm8k and bigbench: they load them from the hub and stop if a
 digest differs. On 2026-12-23 all five were the same as above.
 
 ## 11. When a script changes or a result is added
 
 A results file names the exact bytes of the script that wrote it. The gates also require
-that the script in the working tree has these bytes (`ERR_INVALID_PROVENANCE_SCRIPT_SHA`).
-So every edit of one of the four experiment scripts, even of a comment, has to be followed
-by the steps below. Step 3 needs a clone that also holds the original history. Section 7
-says how to make one from the public repository and the private archive, so only a person
-who has that archive can do all the steps. After an edit of
-`tools/run_runtime_benchmarks.py` the benchmark itself has to be run again.
+that the script in the working tree has these bytes
+(`ERR_INVALID_PROVENANCE_SCRIPT_SHA`). So every edit of one of the scripts of
+experiments 1 to 4, even of a comment, has to be followed by the steps below. Step 3
+needs a clone that also holds the original history. Section 7 says how to make one from
+the public repository and the private archive, so only a person who has that archive can
+do all the steps. After an edit of `tools/run_runtime_benchmarks.py` the benchmark
+itself has to be run again. The same will hold for
+`experiments/v2/exp4b_object_tracking_by_story.py` once it has results: it accepts only
+runs of its own version, so an edit would cost all GPU runs.
 
 1. Commit the edit. The merge refuses to run on a working tree with uncommitted changes.
 2. Merge the part files again and refresh the manifest:
 
        bash scripts/run_cloud_pod_suite.sh --merge-from-tiers
 
-   The same can be done by hand: run each experiment script with `--tier merge`
-   ([commands](REPRODUCING_EXPERIMENTS.md#2-the-tier-merge)), put the five merged files
-   into `results/v2/`, and run `python3 -I -B tools/refresh_v2_manifest.py` or
+   The same can be done by hand: run each script of experiments 1 to 4 with
+   `--tier merge` ([commands](REPRODUCING_EXPERIMENTS.md#2-the-tier-merge)), put the five
+   merged files into `results/v2/`, and run `python3 -I -B tools/refresh_v2_manifest.py` or
    `bash scripts/run_cloud_pod_suite.sh --refresh-manifest`, which calls it.
+
+   For a new results file that has no part files, such as one of object tracking by story,
+   copy the file to `results/v2/` in the scratch clone of section 7 and run there only
+   `python3 -I -B tools/refresh_v2_manifest.py`. The merge would write the published
+   results files again.
 3. Export the proof files for the new commit, and audit them:
 
        python3 -I -B tools/provenance_proof.py --export
        python3 -I -B tools/provenance_proof.py --audit
 
+   After the first result of a new commit `--export` has to write files. If it prints
+   `0 written` then, the new results file is not in this clone. The audit does not report
+   that.
 4. Correct the texts. No gate reports an old one.
    - The ids of the merge commits. The old ids are the values of `provenance.git_commit` in
      the merged files before step 2. At the first publication they are `f370466` and
@@ -799,10 +811,28 @@ who has that archive can do all the steps. After an edit of
      `results/v2/provenance/history/README.md` ("Do not edit").
    - The output of the comparison in `docs/REPRODUCING_EXPERIMENTS.md`, "The tier merge",
      and the sentences about it. After a new merge every file should be `equal`.
-5. If a quoted number changed, correct it, and run
-   `python3 -I -B tools/gen_paper_assets.py --write`. After a new run or a new results file,
-   also correct the tests that assume the present results. Until then gate 12 fails, although
-   the new files are in order. Such tests are in `test_cloud_pod_provenance.py`,
+   - After the first results of object tracking by story, the sentences that say there are
+     none. They are in `README.md` ("Experiments"), in `docs/DATA_AND_MODELS.md`, in
+     section 5 of `docs/REPORT.md`, in `docs/REPRODUCING_EXPERIMENTS.md`, and in
+     `paper/sections/06_rollouts_lora_and_moe.tex`. Also the sentences that count the
+     scripts with a recorded hash, in `CONTRIBUTING.md` ("Pull requests") and in sections
+     7, 8 and 11 of this document. If you quote intervals of these results, also the rule
+     for them in `docs/REPORT.md` ("Intervals") and in section 1 of the paper: the new
+     intervals count stories.
+   - After any new results file, the sentences that count or list the results files, and
+     those that say when and on which machine the results were made. They are in section 10
+     of this document (its introduction, 10.1, 10.2 and 10.8), in `docs/REPORT.md` ("Results
+     files and machines" and section 7), in `docs/DATA_AND_MODELS.md` ("two 80 GB GPUs", and
+     the column "Revision"), in `docs/REPRODUCING_EXPERIMENTS.md` ("ran once", "the only
+     frontier run" and "the only cross-hardware comparison"), in `docs/HISTORY.md` ("What
+     version 2 changed"), and in the paper in section 1 (table of terms, "tier"), section 9
+     ("one rented GPU session") and appendix C (the machines, "17 hashed artifacts", "one
+     rented dual-H100 session").
+5. If a quoted number changed, correct it. Then run
+   `python3 -I -B tools/gen_paper_assets.py --write`, also if you only added numbers. Gate 8
+   fails while the files in `paper/generated/` are old. After a new run or a new results
+   file, also correct the tests that assume the present results. Until then gate 12 fails,
+   although the new files are in order. Such tests are in `test_cloud_pod_provenance.py`,
    `test_pins_and_hygiene.py` and `test_provenance_proofs.py` (`python/tests/`). They assume,
    for example, 17 files in the manifest, the commits `91ae8ef` and `abd329c` in the part
    files, the marks for reused files in the local parts, and a pod part of experiment 1 that
